@@ -1,0 +1,26 @@
+.header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); }
+.brand, .nav a { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--navy-900); font-weight: 600; }
+.nav { display: flex; gap: var(--space-2); }
+.nav a { min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius); }
+.nav a[aria-current="page"] { background: var(--navy-700); color: #fff; }
+.nav-bottom { position: fixed; inset: auto 0 0; justify-content: space-around; padding: var(--space-2); background: var(--surface); box-shadow: var(--shadow); }
+.nav-top { display: none; }
+@media (min-width: 768px) { .nav-top { display: flex; } .nav-bottom { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-6); border: 0; border-radius: var(--radius); background: var(--navy-700); color: #fff; font: 600 14px var(--font); text-decoration: none; cursor: pointer; }
+.btn-accent { background: var(--teal-700); }
+.btn-soft { background: var(--surface-2); color: var(--navy-900); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: var(--space-6); }
+.stack { display: grid; gap: var(--space-4); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-weight: 600; font-size: 12px; }
+.badge-high { background: var(--high-bg); color: var(--high-text); }
+.badge-medium { background: var(--medium-bg); color: var(--medium-text); }
+.badge-low { background: var(--low-bg); color: var(--low); }
+
+.disclaimer { color: var(--muted); font-size: 12px; }
+.ribbon { background: var(--medium-bg); color: var(--medium-text); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font-weight: 600; }
+.toast { position: fixed; bottom: 80px; left: 50%; translate: -50%; width: max-content; max-width: 90%; background: var(--navy-900); color: #fff; padding: var(--space-3) var(--space-4); border-radius: var(--radius); }

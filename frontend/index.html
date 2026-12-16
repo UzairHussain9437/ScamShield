@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome · ScamShield</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main><h1>Welcome</h1><p id="status">Backend: checking…</p></main>
+  <script type="module">
+    const el = document.getElementById("status");
+    try {
+      const res = await fetch("/api/health");
+      el.textContent = "Backend: " + (await res.json()).status;
+    } catch {
+      el.textContent = "Backend: not reachable yet. Refresh in a few seconds.";
+    }
+  </script>
+</body>
+</html>

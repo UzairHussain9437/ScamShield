@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · ScamShield</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <main class="stack">
+    <h1>Style guide</h1>
+    <section class="card"><h2>Buttons</h2><div class="row">
+      <button class="btn">Primary</button><button class="btn btn-accent">Accent</button>
+      <button class="btn btn-soft">Soft</button><button class="btn" disabled>Disabled</button>
+      <button class="btn" id="toast-button">Show toast</button>
+    </div></section>
+    <section class="card"><h2>Risk badges</h2><div class="row" id="badges"></div></section>
+    <section class="card" id="notes"><h2>Notices</h2></section>
+  </main>
+  <script type="module">
+    import { renderHeader } from "../js/components/header.js";
+    import { riskBadge, disclaimer, demoRibbon, toast } from "../js/components/ui.js";
+    renderHeader("Home", { back: true });
+    document.querySelector("#badges").append(...["HIGH", "MEDIUM", "LOW"].map(riskBadge));
+    document.querySelector("#notes").append(demoRibbon(), disclaimer());
+    document.querySelector("#toast-button").addEventListener("click", () => toast("Saved to history"));
+  </script>
+</body>
+</html>

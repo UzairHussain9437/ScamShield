@@ -1,0 +1,11 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/20px var(--font); }
+h1, h2, h3 { color: var(--navy-900); margin: 0 0 var(--space-3); }
+h1 { font-size: 30px; line-height: 36px; }
+h2 { font-size: 20px; line-height: 26px; }
+h3 { font-size: 18px; line-height: 24px; }
+p { margin: 0 0 var(--space-3); }
+img { max-width: 100%; }
+main { max-width: 1216px; margin: 0 auto; padding: var(--space-6) var(--space-4) 96px; }
+:focus-visible { outline: 3px solid var(--teal-700); outline-offset: 2px; }
+.icon { font-family: "Symbols"; font-weight: normal; font-size: 20px; line-height: 1; white-space: nowrap; }
