@@ -62,3 +62,16 @@ export async function logout() {
   if (USE_MOCK) return sessionStorage.removeItem(USER_KEY);
   return send("/auth/logout", { method: "POST" });
 }
+
+// ---- History ----
+// Mock: the demo account has three sample checks; any other account has none.
+const SAMPLE_CHECKS = [
+  { id: 1, inputType: "SCREENSHOT", title: "Bank account alert", riskLevel: "HIGH", when: "12 min ago" },
+  { id: 2, inputType: "TEXT", title: "Courier tracking message", riskLevel: "LOW", when: "Yesterday" },
+  { id: 3, inputType: "QR", title: "Parking payment QR code", riskLevel: "MEDIUM", when: "2 days ago" },
+];
+
+export async function getRecentChecks() {
+  if (USE_MOCK) return currentUser()?.email === DEMO.email ? SAMPLE_CHECKS : [];
+  return (await send("/history?size=3")).items;
+}
