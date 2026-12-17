@@ -24,3 +24,22 @@
 .disclaimer { color: var(--muted); font-size: 12px; }
 .ribbon { background: var(--medium-bg); color: var(--medium-text); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font-weight: 600; }
 .toast { position: fixed; bottom: 80px; left: 50%; translate: -50%; width: max-content; max-width: 90%; background: var(--navy-900); color: #fff; padding: var(--space-3) var(--space-4); border-radius: var(--radius); }
+
+/* Forms */
+.field { display: grid; gap: var(--space-2); }
+.field label { font-weight: 600; color: var(--navy-900); }
+.input { width: 100%; min-height: 44px; padding: 0 var(--space-4); border: 2px solid transparent; border-radius: var(--radius); background: var(--surface-2); color: var(--text); font: 14px var(--font); }
+.input:focus-visible { border-color: var(--teal-700); outline: none; }
+.input-wrap { position: relative; }
+.input-wrap .input { padding-right: 52px; }
+.input-toggle { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.field-hint { color: var(--muted); font-size: 12px; }
+.alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--high-bg); color: var(--high-text); font-weight: 600; }
+
+/* Tabs and chips */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius); background: var(--surface-3); }
+.tab { min-height: 40px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted); font: 600 14px var(--font); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--navy-900); color: #fff; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--surface-3); color: var(--navy-900); font-weight: 600; font-size: 12px; }
+.btn-block { width: 100%; }
+.link-btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; color: var(--navy-900); font-weight: 600; text-decoration: none; }

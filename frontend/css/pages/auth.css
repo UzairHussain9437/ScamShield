@@ -1,0 +1,8 @@
+.auth { max-width: 448px; min-height: 100vh; display: grid; align-content: center; padding-bottom: var(--space-6); }
+.auth .card { display: grid; gap: var(--space-4); text-align: center; padding: var(--space-8) var(--space-6); }
+.logo-tile { justify-self: center; display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--navy-900); color: var(--mint-300); }
+.logo-tile .icon { font-size: 36px; }
+.tagline { color: var(--teal-700); font-size: 18px; font-weight: 600; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.auth form { display: grid; gap: var(--space-4); text-align: left; }
+.auth h1 { margin: 0; }
