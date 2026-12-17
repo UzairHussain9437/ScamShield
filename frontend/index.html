@@ -3,21 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome · ScamShield</title>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <title>ScamShield: check before you trust</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/auth.css">
 </head>
 <body>
-  <main><h1>Welcome</h1><p id="status">Backend: checking…</p></main>
-  <script type="module">
-    const el = document.getElementById("status");
-    try {
-      const res = await fetch("/api/health");
-      el.textContent = "Backend: " + (await res.json()).status;
-    } catch {
-      el.textContent = "Backend: not reachable yet. Refresh in a few seconds.";
-    }
-  </script>
+  <main class="auth">
+    <section class="card">
+      <div class="logo-tile"><span class="icon" aria-hidden="true">verified_user</span></div>
+      <h1>ScamShield</h1>
+      <p class="tagline">Check before you trust.</p>
+      <p>Check suspicious messages, screenshots, QR codes, payment receipts and seller links before you act on them.</p>
+      <div class="chips">
+        <span class="chip"><span class="icon" aria-hidden="true">chat</span>Message checks</span>
+        <span class="chip"><span class="icon" aria-hidden="true">image_search</span>Screenshot reading</span>
+        <span class="chip"><span class="icon" aria-hidden="true">qr_code_scanner</span>QR code checks</span>
+        <span class="chip"><span class="icon" aria-hidden="true">translate</span>English only</span>
+      </div>
+      <a class="btn btn-block" href="/pages/login.html#signup">Get started</a>
+      <a class="btn btn-soft btn-block" href="/pages/login.html">Log in</a>
+      <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest</a>
+      <div id="notice"></div>
+    </section>
+  </main>
+  <script type="module" src="/js/pages/welcome.js"></script>
 </body>
 </html>

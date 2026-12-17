@@ -3,12 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <title>Log in · ScamShield</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/auth.css">
 </head>
 <body>
-  <main><h1>Login</h1></main>
+  <main class="auth">
+    <section class="card">
+      <div class="logo-tile"><span class="icon" aria-hidden="true">verified_user</span></div>
+      <h1>Welcome to ScamShield</h1>
+      <p>Log in to save your checks and report scams.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button class="tab" id="tab-login" role="tab" type="button" aria-selected="true" aria-controls="auth-form">Log in</button>
+        <button class="tab" id="tab-signup" role="tab" type="button" aria-selected="false" aria-controls="auth-form">Create account</button>
+      </div>
+
+      <form id="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="field" id="name-field" hidden>
+          <label for="name">Name</label>
+          <input class="input" id="name" name="name" autocomplete="name" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+            <button class="input-toggle" id="toggle" type="button" aria-label="Show password" aria-pressed="false"><span class="icon" aria-hidden="true">visibility</span></button>
+          </div>
+          <span class="field-hint" id="password-hint" hidden>Use at least 8 characters.</span>
+        </div>
+        <div id="error" class="alert" role="alert" hidden></div>
+        <button class="btn btn-block" id="submit" type="submit">Log in</button>
+      </form>
+
+      <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest</a>
+      <p class="disclaimer">We never ask for your OTP, PIN or card details.</p>
+    </section>
+  </main>
+  <script type="module" src="/js/pages/login.js"></script>
 </body>
 </html>
