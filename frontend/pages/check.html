@@ -3,12 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Check · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <title>Check a message · ScamShield</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/check.css">
 </head>
 <body>
-  <main><h1>Check</h1></main>
+  <main class="check stack">
+    <div>
+      <h1>Check a message</h1>
+      <p>Find warning signs in a suspicious SMS, WhatsApp, e-mail or social media message. English only for now.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="What to check">
+        <button class="tab" id="tab-text" role="tab" type="button" aria-selected="true" aria-controls="panel">Paste text</button>
+        <button class="tab" id="tab-screenshot" role="tab" type="button" aria-selected="false" aria-controls="panel">Upload screenshot</button>
+      </div>
+
+      <form id="check-form" novalidate>
+        <div id="panel" role="tabpanel">
+          <div id="text-panel" class="field">
+            <label for="message">Paste the suspicious message here</label>
+            <textarea class="input" id="message" maxlength="2000" placeholder="For example: Your account will be blocked. Share your OTP now."></textarea>
+            <div class="row">
+              <button class="btn btn-soft" id="paste" type="button"><span class="icon" aria-hidden="true">content_paste</span>Paste from clipboard</button>
+              <button class="btn btn-soft" id="example" type="button">Try an example</button>
+              <span class="counter" id="counter">0 / 2,000</span>
+            </div>
+          </div>
+          <div id="screenshot-panel" hidden></div>
+        </div>
+        <div id="error" class="alert" role="alert" hidden></div>
+        <div class="actions">
+          <button class="btn btn-accent" id="analyze" type="submit">Analyze</button>
+        </div>
+      </form>
+      <p class="disclaimer">Messages are saved to your history only if you are logged in. Images are deleted after analysis. This is an indication, not a guarantee.</p>
+    </div>
+  </main>
+  <script type="module" src="/js/pages/check.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // All server calls go through this file.
 import { results } from "./mock/results.js";
+import { MESSAGES } from "./messages.js";
 
 export const USE_MOCK = true;
 
@@ -12,14 +13,30 @@ async function send(path, options = {}) {
   return body;
 }
 
+// Mock helpers: wait a moment (so the Analyzing screen is visible) and pick a result like the rules would.
+const mockDelay = (signal, ms = 1500) => new Promise((resolve, reject) => {
+  const timer = setTimeout(resolve, ms);
+  signal?.addEventListener("abort", () => { clearTimeout(timer); reject(new DOMException("Cancelled", "AbortError")); });
+});
+function mockResult(text) {
+  const t = text.toLowerCase();
+  const level = /\b(otp|pin)\b/.test(t) && !/never share/.test(t) ? "high" : /https?:\/\/|bit\.ly/.test(t) ? "medium" : "low";
+  return { ...results[level], extractedText: text };
+}
+
 export async function analyzeText(text, { signal } = {}) {
-  if (USE_MOCK) return results.high;
+  if (USE_MOCK) { await mockDelay(signal); return mockResult(text); }
   return send("/analyses/text", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
 }
 
 // kind: "screenshot" or "qr"
 export async function analyzeImage(kind, file, { signal } = {}) {
-  if (USE_MOCK) return results.medium;
+  if (USE_MOCK) {
+    await mockDelay(signal);
+    // Demo: a file named "blank" shows the E-04 message.
+    if (file.name.toLowerCase().includes("blank")) throw Object.assign(new Error(MESSAGES["E-04"]), { code: "E-04" });
+    return { ...results.medium, inputType: kind.toUpperCase() };
+  }
   const data = new FormData();
   data.append("file", file);
   return send(`/analyses/${kind}`, { method: "POST", signal, body: data });
