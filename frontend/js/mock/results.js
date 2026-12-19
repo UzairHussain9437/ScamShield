@@ -18,3 +18,14 @@ export const results = {
   low: make("LOW", "NO_STRONG_SIGNS", 0, null, [], "Stay careful with unexpected messages.",
   "Your OTP is 4821. Never share it with anyone."),
 };
+
+// Sample QR result (fictional address on the reserved ".example" domain)
+results.qr = {
+  ...make("HIGH", "SCAM", 70, "QR code phishing", [
+    { code: "SUSPICIOUS_LINK", text: "Look-alike web address", explanation: "The address copies a well-known shop name but is not that shop's official site.", matchedText: "daraz-win-pk.example" },
+    { code: "SUSPICIOUS_LINK", text: "No secure connection (HTTP)", explanation: "The link does not use HTTPS, so details you type could be seen by others.", matchedText: "http://" },
+    { code: "PAYMENT_OR_LOGIN_LINK", text: "Reward bait in the address", explanation: "Words like \"claim-reward\" are often used to lure people.", matchedText: "claim-reward" },
+  ], "Do not open this link. If you need the offer, go to the official app or website yourself.", null),
+  inputType: "QR",
+  qrContent: "http://daraz-win-pk.example/claim-reward?user=0000",
+};

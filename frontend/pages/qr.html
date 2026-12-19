@@ -3,12 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QR Scanner · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <title>Scan a QR code · ScamShield</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/result.css">
+  <link rel="stylesheet" href="/css/pages/qr.css">
 </head>
 <body>
-  <main><h1>QR Scanner</h1></main>
+  <main class="qr stack">
+    <div>
+      <h1>Scan a QR code</h1>
+      <p>See where a QR code leads, and whether the link has warning signs, before you open it. ScamShield never opens the link.</p>
+    </div>
+    <div id="demo"></div>
+
+    <div class="qr-grid">
+      <section class="card" aria-labelledby="input-title">
+        <h2 id="input-title">Scan or upload</h2>
+        <div class="camera">
+          <div class="camera-idle" id="camera-idle">
+            <span class="icon" aria-hidden="true">photo_camera</span>
+            <button class="btn btn-accent" id="start" type="button">Start camera</button>
+          </div>
+          <video id="video" playsinline muted hidden></video>
+          <div class="viewfinder" id="viewfinder" hidden></div>
+          <div class="camera-status" id="status" role="status" hidden>Looking for a QR code…</div>
+        </div>
+        <button class="btn btn-soft" id="stop" type="button" hidden>Stop camera</button>
+        <p class="camera-msg" id="camera-msg" role="status" hidden></p>
+        <hr>
+        <div id="upload"></div>
+        <button class="btn" id="check-image" type="button">Check QR image</button>
+        <div class="alert" id="error" role="alert" hidden></div>
+      </section>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="out-title" aria-live="polite">
+          <h2 id="out-title">Result</h2>
+          <div id="output"><p class="result-empty">Scan a QR code or upload an image to see where it leads.</p></div>
+        </section>
+        <section class="card">
+          <h2>What is QR phishing?</h2>
+          <p>Scammers hide a harmful link behind a QR code, for example by sticking a fake code over a real one on a poster or parking sign. Always look at the address before you open it.</p>
+        </section>
+      </div>
+    </div>
+    <p class="disclaimer">This is an indication, not a guarantee. Images are deleted after analysis.</p>
+  </main>
+  <script type="module" src="/js/pages/qr.js"></script>
 </body>
 </html>
