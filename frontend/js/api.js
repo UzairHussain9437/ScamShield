@@ -1,6 +1,8 @@
 // All server calls go through this file.
 import { results } from "./mock/results.js";
 import { MESSAGES } from "./messages.js";
+import { receiptMock } from "./mock/receipt.js";
+import { checkSellerMock } from "./mock/seller.js";
 
 export const USE_MOCK = true;
 
@@ -108,4 +110,17 @@ export async function getAnalysis(id) {
     return { ...sample, id: Number(id), saved: true };
   }
   return send(`/history/${id}`);
+}
+
+// ---- Receipt and seller (demo until FYP-II) ----
+export async function analyzeReceipt(file, { signal } = {}) {
+  if (USE_MOCK) { await mockDelay(signal); return receiptMock(file.name); }
+  const data = new FormData();
+  data.append("file", file);
+  return send("/analyses/receipt", { method: "POST", signal, body: data });
+}
+
+export async function checkSeller(link, { signal } = {}) {
+  if (USE_MOCK) { await mockDelay(signal, 1000); return checkSellerMock(link); }
+  return send("/analyses/seller", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ link }) });
 }

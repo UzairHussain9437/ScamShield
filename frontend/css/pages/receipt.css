@@ -1,0 +1,14 @@
+.tool-page { max-width: 960px; margin: 0 auto; }
+.tool-page .card { display: grid; gap: var(--space-4); align-content: start; }
+.fields { display: grid; gap: var(--space-2); margin: 0; }
+.field-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius); background: var(--surface-2); }
+.field-row dt { color: var(--muted); }
+.field-row dd { margin: 0; font-weight: 600; text-align: right; }
+.field-row small { display: block; color: var(--medium-text); font-weight: 400; }
+.field-row.is-flagged { background: var(--medium-bg); }
+.evidence-frame { position: relative; }
+.evidence-frame img { display: block; width: 100%; border-radius: var(--radius); }
+.region { position: absolute; top: 35%; left: 15%; width: 70%; height: 12%; border: 3px solid var(--high); border-radius: var(--radius-sm); background: #ba1a1a22; }
+.pair { display: grid; gap: var(--space-4); }
+@media (min-width: 768px) { .pair { grid-template-columns: 1fr 1fr; } }
+.link-box { display: block; padding: var(--space-4); border-radius: var(--radius); background: var(--navy-900); color: #fff; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
