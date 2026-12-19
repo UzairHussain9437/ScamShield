@@ -24,7 +24,7 @@ const mockDelay = (signal, ms = 1500) => new Promise((resolve, reject) => {
 function mockResult(text) {
   const t = text.toLowerCase();
   const level = /\b(otp|pin)\b/.test(t) && !/never share/.test(t) ? "high" : /https?:\/\/|bit\.ly/.test(t) ? "medium" : "low";
-  return { ...results[level], extractedText: text, saved: Boolean(currentUser()) };
+  return mockSave({ ...results[level], inputType: "TEXT", extractedText: text }, text.length > 40 ? `${text.slice(0, 40)}…` : text);
 }
 
 export async function analyzeText(text, { signal } = {}) {
@@ -42,11 +42,11 @@ export async function analyzeImage(kind, file, { signal } = {}) {
         throw Object.assign(new Error(MESSAGES["E-06"]), { code: "E-06" });
       }
       mockFrames = 0;
-      return { ...results.qr, saved: Boolean(currentUser()) };
+      return mockSave({ ...results.qr }, "QR code check");
     }
     // Demo: a file named "blank" shows the E-04 message.
     if (file.name.toLowerCase().includes("blank")) throw Object.assign(new Error(MESSAGES["E-04"]), { code: "E-04" });
-    return { ...results.medium, inputType: kind.toUpperCase(), saved: Boolean(currentUser()) };
+    return mockSave({ ...results.medium, inputType: kind.toUpperCase() }, "Screenshot check");
   }
   const data = new FormData();
   data.append("file", file);
@@ -92,24 +92,92 @@ export async function logout() {
 }
 
 // ---- History ----
-// Mock: the demo account has three sample checks; any other account has none.
-const SAMPLE_CHECKS = [
-  { id: 1, inputType: "SCREENSHOT", title: "Bank account alert", riskLevel: "HIGH", when: "12 min ago" },
-  { id: 2, inputType: "TEXT", title: "Courier tracking message", riskLevel: "LOW", when: "Yesterday" },
-  { id: 3, inputType: "QR", title: "Parking payment QR code", riskLevel: "MEDIUM", when: "2 days ago" },
-];
+// Mock: the demo account starts with 8 sample checks; new checks are added while you are logged in.
+// Data lives in sessionStorage and disappears when the tab closes.
+const DAY = 86400000;
+
+function seedHistory() {
+  const now = Date.now();
+  const text = (extra) => ({ ...results.high, inputType: "TEXT", extractedText: extra });
+  const row = (id, inputType, title, ago, result) => ({
+    id, inputType, title, riskLevel: result.riskLevel, score: result.score,
+    createdAt: new Date(now - ago).toISOString(), result: { ...result, id, inputType, saved: true },
+  });
+  const qrLow = { ...results.low, inputType: "QR", qrContent: "https://menu.example/table-5", extractedText: null, advice: "Check the address carefully before you open it." };
+  return [
+    row(1, "SCREENSHOT", "Bank account alert", 12 * 60000, { ...results.high, inputType: "SCREENSHOT" }),
+    row(2, "TEXT", "Courier tracking message", DAY, { ...results.low, inputType: "TEXT" }),
+    row(3, "QR", "Parking payment QR code", 2 * DAY, results.qr),
+    row(4, "TEXT", "Prize winner SMS", 3 * DAY, text("You won a prize. Share your OTP now or your account will be blocked: http://bit.ly/example")),
+    row(5, "TEXT", "Delivery link message", 4 * DAY, { ...results.medium, inputType: "TEXT" }),
+    row(6, "SCREENSHOT", "WhatsApp job offer", 6 * DAY, { ...results.medium, inputType: "SCREENSHOT" }),
+    row(7, "TEXT", "Bank OTP notification", 8 * DAY, { ...results.low, inputType: "TEXT" }),
+    row(8, "QR", "Restaurant menu QR code", 10 * DAY, qrLow),
+  ];
+}
+
+function readStore() {
+  const user = currentUser();
+  if (!user) return [];
+  const key = `ss_mock_history:${user.email}`;
+  const raw = sessionStorage.getItem(key);
+  const store = raw ? JSON.parse(raw) : user.email === DEMO.email ? seedHistory() : [];
+  sessionStorage.setItem(key, JSON.stringify(store));
+  return store;
+}
+const writeStore = (store) => sessionStorage.setItem(`ss_mock_history:${currentUser().email}`, JSON.stringify(store));
+
+function mockSave(result, title) {
+  if (!currentUser()) return { ...result, id: null, saved: false };
+  const store = readStore();
+  const id = Math.max(0, ...store.map((item) => item.id)) + 1;
+  const saved = { ...result, id, saved: true };
+  store.push({ id, inputType: saved.inputType, title, riskLevel: saved.riskLevel, score: saved.score, createdAt: new Date().toISOString(), result: saved });
+  writeStore(store);
+  return saved;
+}
+
+function whenLabel(iso) {
+  const minutes = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (minutes < 2) return "Just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 1440) return `${Math.floor(minutes / 60)} h ago`;
+  const days = Math.floor(minutes / 1440);
+  return days === 1 ? "Yesterday" : `${days} days ago`;
+}
+
+// filters: { q, type, risk, page, size }. Returns { items, total }, newest first.
+export async function getHistory({ q = "", type = "", risk = "", page = 0, size = 10 } = {}) {
+  if (USE_MOCK) {
+    const term = q.trim().toLowerCase();
+    const matches = readStore()
+      .filter((item) => (!type || item.inputType === type) && (!risk || item.riskLevel === risk))
+      .filter((item) => !term || [item.title, item.result.extractedText, item.result.qrContent].some((v) => v?.toLowerCase().includes(term)))
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const items = matches.slice(page * size, (page + 1) * size)
+      .map(({ id, inputType, title, riskLevel, score, createdAt }) => ({ id, inputType, title, riskLevel, score, createdAt, when: whenLabel(createdAt) }));
+    return { items, total: matches.length };
+  }
+  const params = new URLSearchParams({ q, type, risk, page, size });
+  return send(`/history?${params}`);
+}
 
 export async function getRecentChecks() {
-  if (USE_MOCK) return currentUser()?.email === DEMO.email ? SAMPLE_CHECKS : [];
-  return (await send("/history?size=3")).items;
+  return (await getHistory({ size: 3 })).items;
 }
 
 export async function getAnalysis(id) {
   if (USE_MOCK) {
-    const sample = { 1: results.high, 2: results.low, 3: results.medium }[id] ?? results.low;
-    return { ...sample, id: Number(id), saved: true };
+    const item = readStore().find((entry) => entry.id === Number(id));
+    if (!item) throw new Error("We could not find this check. It may have been deleted.");
+    return item.result;
   }
   return send(`/history/${id}`);
+}
+
+export async function deleteAnalysis(id) {
+  if (USE_MOCK) { writeStore(readStore().filter((item) => item.id !== Number(id))); return; }
+  await send(`/history/${id}`, { method: "DELETE" });
 }
 
 // ---- Receipt and seller (demo until FYP-II) ----

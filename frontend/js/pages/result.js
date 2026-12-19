@@ -60,7 +60,7 @@ function emptyState(title, text) {
 
 function render(result) {
   const banner = BANNER[result.riskLevel];
-  const text = result.extractedText ?? "";
+  const text = result.extractedText ?? result.qrContent ?? "";
   const hasLink = /https?:\/\/|bit\.ly/i.test(text) || result.indicators.some((i) => i.code === "SUSPICIOUS_LINK");
 
   const verdict = el("section", { class: `verdict ${banner.style}` }, icon(banner.icon),
@@ -93,7 +93,7 @@ function render(result) {
     content.append(el("h2", { id: "msg-title" }, "Text we read from your image"),
       el("p", { class: "field-hint" }, "Fix any reading mistakes, then check again."), box, error, again);
   } else {
-    content.append(el("h2", { id: "msg-title" }, "The message"), el("div", { class: "message-box" }, ...highlight(text, result.indicators.map((i) => i.matchedText))));
+    content.append(el("h2", { id: "msg-title" }, result.inputType === "QR" ? "The link in the QR code" : "The message"), el("div", { class: "message-box" }, ...highlight(text, result.indicators.map((i) => i.matchedText))));
   }
   if (hasLink) content.append(el("p", { class: "field-hint" }, "Links are shown as text and are never opened by ScamShield."));
 
