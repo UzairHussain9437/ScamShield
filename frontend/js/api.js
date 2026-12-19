@@ -21,6 +21,7 @@ const mockDelay = (signal, ms = 1500) => new Promise((resolve, reject) => {
 function mockResult(text) {
   const t = text.toLowerCase();
   const level = /\b(otp|pin)\b/.test(t) && !/never share/.test(t) ? "high" : /https?:\/\/|bit\.ly/.test(t) ? "medium" : "low";
+  return { ...results[level], extractedText: text, saved: Boolean(currentUser()) };
   return { ...results[level], extractedText: text };
 }
 
@@ -35,7 +36,7 @@ export async function analyzeImage(kind, file, { signal } = {}) {
     await mockDelay(signal);
     // Demo: a file named "blank" shows the E-04 message.
     if (file.name.toLowerCase().includes("blank")) throw Object.assign(new Error(MESSAGES["E-04"]), { code: "E-04" });
-    return { ...results.medium, inputType: kind.toUpperCase() };
+    return { ...results.medium, inputType: kind.toUpperCase(), saved: Boolean(currentUser()) };
   }
   const data = new FormData();
   data.append("file", file);
@@ -91,4 +92,12 @@ const SAMPLE_CHECKS = [
 export async function getRecentChecks() {
   if (USE_MOCK) return currentUser()?.email === DEMO.email ? SAMPLE_CHECKS : [];
   return (await send("/history?size=3")).items;
+}
+
+export async function getAnalysis(id) {
+  if (USE_MOCK) {
+    const sample = { 1: results.high, 2: results.low, 3: results.medium }[id] ?? results.low;
+    return { ...sample, id: Number(id), saved: true };
+  }
+  return send(`/history/${id}`);
 }
