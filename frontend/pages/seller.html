@@ -3,12 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seller · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <title>Check a seller link · ScamShield</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/result.css">
+  <link rel="stylesheet" href="/css/pages/receipt.css">
 </head>
 <body>
-  <main><h1>Seller</h1></main>
+  <main class="tool-page stack">
+    <div id="demo"></div>
+    <div>
+      <h1>Check a seller link</h1>
+      <p>Paste a Daraz, OLX or Facebook seller or listing link. We look at the link itself for warning signs. We do not open it.</p>
+    </div>
+    <form class="card" id="seller-form" novalidate>
+      <div class="field">
+        <label for="link">Seller or listing link</label>
+        <input class="input" id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.daraz.pk/...">
+      </div>
+      <div class="row">
+        <span class="chip">Daraz</span><span class="chip">OLX</span><span class="chip">Facebook</span>
+      </div>
+      <div class="row">
+        <button class="btn btn-soft" id="ex-official" type="button">Example: official link</button>
+        <button class="btn btn-soft" id="ex-fake" type="button">Example: look-alike link</button>
+      </div>
+      <div class="alert" id="error" role="alert" hidden></div>
+      <button class="btn btn-accent" type="submit">Check seller link</button>
+    </form>
+    <div class="stack" id="output" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/js/pages/seller.js"></script>
 </body>
 </html>
