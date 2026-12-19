@@ -1,0 +1,6 @@
+.check { max-width: 720px; margin: 0 auto; }
+.check .card { display: grid; gap: var(--space-4); }
+textarea.input { min-height: 200px; padding: var(--space-4); resize: vertical; line-height: 20px; }
+.counter { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.actions .btn-accent { flex: 1; min-width: 200px; }
