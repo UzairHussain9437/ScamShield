@@ -4,11 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/home.css">
 </head>
 <body>
-  <main><h1>Home</h1></main>
+  <main class="home">
+    <section class="hello">
+      <h1 id="greeting">Assalam-o-Alaikum</h1>
+      <p>What would you like to check today?</p>
+    </section>
+
+    <div id="guest-notice" class="notice" hidden>
+      <p>You are using ScamShield as a guest. Your checks are not saved.</p>
+      <a class="btn btn-soft" href="/pages/login.html">Log in</a>
+    </div>
+
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title" class="visually-hidden">Choose a check</h2>
+      <div class="tools" id="tools"></div>
+    </section>
+
+    <div class="lower">
+      <section aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 id="recent-title">Recent checks</h2>
+          <a href="/pages/history.html" id="view-all" hidden>View all</a>
+        </div>
+        <div id="recent"></div>
+      </section>
+      <aside class="card tip">
+        <h2>Safety tip</h2>
+        <p id="tip"></p>
+      </aside>
+    </div>
+    <p class="disclaimer">ScamShield gives an indication, not a guarantee.</p>
+  </main>
+  <script type="module" src="/js/pages/home.js"></script>
 </body>
 </html>

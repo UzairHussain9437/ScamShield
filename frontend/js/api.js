@@ -22,6 +22,7 @@ function mockResult(text) {
   const t = text.toLowerCase();
   const level = /\b(otp|pin)\b/.test(t) && !/never share/.test(t) ? "high" : /https?:\/\/|bit\.ly/.test(t) ? "medium" : "low";
   return { ...results[level], extractedText: text, saved: Boolean(currentUser()) };
+  return { ...results[level], extractedText: text };
 }
 
 export async function analyzeText(text, { signal } = {}) {

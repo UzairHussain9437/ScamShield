@@ -9,3 +9,4 @@ img { max-width: 100%; }
 main { max-width: 1216px; margin: 0 auto; padding: var(--space-6) var(--space-4) 96px; }
 :focus-visible { outline: 3px solid var(--teal-700); outline-offset: 2px; }
 .icon { font-family: "Symbols"; font-weight: normal; font-size: 20px; line-height: 1; white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,37 @@
+.home { display: grid; gap: var(--space-8); }
+.hello p { color: var(--muted); margin: 0; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: var(--surface-3); }
+.notice p { margin: 0; }
+
+.tools { display: grid; gap: var(--space-4); }
+.tool-card { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; }
+.tool-card:hover { box-shadow: 0 8px 16px -4px #0f2a5f33; }
+.tool-card h3 { margin: 0; }
+.tool-card p { margin: 0; color: var(--muted); }
+.tool-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--navy-900); color: #fff; }
+.tool-go { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--teal-700); font-weight: 600; }
+.tool-head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-2); }
+
+.lower { display: grid; gap: var(--space-6); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
+.section-head h2 { margin: 0; }
+.section-head a { color: var(--teal-700); font-weight: 600; }
+.checks { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.check-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; }
+.check-row .tool-icon { width: 40px; height: 40px; flex: none; }
+.check-text { flex: 1; min-width: 0; }
+.check-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.check-text span { color: var(--muted); font-size: 12px; }
+.empty { text-align: center; padding: var(--space-8) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
+.empty p { color: var(--muted); }
+.tip { background: var(--teal-700); color: #fff; align-self: start; }
+.tip h2 { color: #fff; }
+.tip p { margin: 0; }
+
+@media (min-width: 768px) { .tools { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) {
+  .tools { grid-template-columns: repeat(6, 1fr); }
+  .tool-card { grid-column: span 2; }
+  .tool-card.wide { grid-column: span 3; }
+  .lower { grid-template-columns: 2fr 1fr; }
+}
