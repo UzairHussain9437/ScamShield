@@ -1,0 +1,31 @@
+.result { max-width: 960px; margin: 0 auto; }
+.verdict { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-lg); }
+.verdict .icon { font-size: 48px; flex: none; }
+.verdict h1 { margin: 0 0 var(--space-1); color: inherit; }
+.verdict p { margin: 0; }
+.verdict-text { flex: 1; min-width: 0; }
+.verdict-high { background: var(--high); color: #fff; }
+.verdict-medium { background: var(--medium-bg); color: var(--medium-text); }
+.verdict-low { background: var(--low-bg); color: var(--low); }
+
+.result-grid { display: grid; gap: var(--space-4); }
+.score { font-size: 30px; font-weight: 700; color: var(--navy-900); }
+.score small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.meter { height: 10px; border-radius: var(--radius-pill); background: var(--surface-3); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: inherit; }
+.meter-high { background: var(--high); } .meter-medium { background: var(--medium); } .meter-low { background: var(--low); }
+.reasons { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.reason { padding: var(--space-4); border-radius: var(--radius); background: var(--surface-2); }
+.reason strong { display: block; color: var(--navy-900); }
+.reason p { margin: var(--space-1) 0 0; color: var(--muted); }
+.reason code { display: inline-block; margin-top: var(--space-2); padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--high-bg); color: var(--high-text); font-size: 12px; overflow-wrap: anywhere; }
+.message-box { padding: var(--space-4); border-radius: var(--radius); background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-box mark { padding: 0 2px; border-radius: 4px; background: var(--high-bg); color: var(--high-text); font-weight: 600; }
+.next { background: var(--surface-3); }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.saved { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--muted); font-weight: 600; }
+.result .card { display: grid; gap: var(--space-3); align-content: start; }
+.result textarea.input { min-height: 140px; padding: var(--space-4); resize: vertical; }
+
+@media (min-width: 768px) { .result-grid { grid-template-columns: 1fr 2fr; } }
+@media (max-width: 480px) { .verdict { flex-direction: column; align-items: flex-start; } }
