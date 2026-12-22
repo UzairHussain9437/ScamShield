@@ -1,0 +1,13 @@
+.history { max-width: 860px; margin: 0 auto; }
+.filters { display: grid; gap: var(--space-3); }
+.filters .field { gap: var(--space-1); }
+.history-item { display: flex; align-items: center; gap: var(--space-2); }
+.history-item .check-row { flex: 1; min-width: 0; }
+.icon-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--high); box-shadow: var(--shadow); cursor: pointer; }
+.btn-danger { background: var(--high); }
+.modal { width: min(92vw, 420px); padding: 0; border: 0; background: none; }
+.modal::backdrop { background: #001540cc; }
+.modal .card { display: grid; gap: var(--space-4); }
+.counter-line { color: var(--muted); font-size: 12px; margin: 0; }
+.more { justify-self: center; margin-top: var(--space-4); }
+@media (min-width: 768px) { .filters { grid-template-columns: 2fr 1fr 1fr; } }

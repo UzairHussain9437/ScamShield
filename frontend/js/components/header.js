@@ -20,6 +20,7 @@ export function renderHeader(active, { back = false } = {}) {
     link("/pages/home.html", "home", "Home", active),
     link("/pages/history.html", "history", "History", active),
     link("/pages/history.html#report", "flag", "Report Scam", active),
+    link("/pages/help.html", "help", "Help", active),
     account);
   const bottom = el("nav", { class: "nav nav-bottom", "aria-label": "Main" },
     link("/pages/home.html", "home", "Home", active),
