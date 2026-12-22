@@ -119,5 +119,7 @@ $("#report-again").addEventListener("click", () => {
   $("#report-done").hidden = true;
 });
 
-setTab(location.hash === "#report" ? "report" : "history");
+const tabFromHash = () => setTab(location.hash === "#report" ? "report" : "history");
+addEventListener("hashchange", tabFromHash); // "Report Scam" link while already on this page
+tabFromHash();
 if (currentUser()) load(true);
