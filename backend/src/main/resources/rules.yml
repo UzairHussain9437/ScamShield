@@ -1,1 +1,48 @@
-# Rules, keywords and weights (phase 4)
+# Rules, keywords and weights for the message check (FR-RB-06, QA-M-02).
+# Change this file and restart the backend. No code change is needed.
+# Keep every text value in quotes so YAML does not turn words like "no" into booleans.
+
+weights:                       # added up once per indicator code, then capped at 100
+  OTP_REQUEST: 40
+  URGENT_THREAT: 20
+  BANK_IMPERSONATION: 20
+  SUSPICIOUS_LINK: 30
+  PAYMENT_OR_LOGIN_LINK: 20
+  PRIZE_LURE: 30
+
+thresholds:                    # score >= high is High, score >= medium is Medium, else Low
+  high: 60
+  medium: 30
+
+otp:
+  terms: ["otp", "one time password", "one-time password", "pin", "mpin", "atm pin", "password", "cvv", "card number", "verification code", "security code"]
+  request_verbs: ["share", "send", "give", "enter", "provide", "reply", "tell", "confirm", "verify", "submit", "type", "forward", "read out"]
+  safe_phrases: ["never share", "do not share", "don't share", "not share", "never disclose", "do not disclose", "don't disclose", "never ask", "will not ask", "won't ask", "do not give", "don't give", "do not tell", "don't tell"]
+
+urgent:
+  phrases: ["will be blocked", "will be suspended", "will be closed", "will be deactivated", "has been blocked", "has been suspended", "account blocked", "account suspended", "immediately", "within 24 hours", "within 12 hours", "urgent", "act now", "last warning", "final notice", "expires today", "legal action", "arrest"]
+
+prize:
+  phrases: ["you have won", "you won", "you are the winner", "lucky draw", "claim your prize", "cash prize", "lottery", "your prize"]
+
+banks:
+  names: ["hbl", "habib bank", "ubl", "united bank", "mcb", "meezan", "allied bank", "alfalah", "askari bank", "faysal bank", "bank islami", "js bank", "standard chartered", "state bank", "easypaisa", "jazzcash", "sadapay", "nayapay", "bisp", "ehsaas", "fbr"]
+
+links:
+  shorteners: ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "cutt.ly", "rb.gy", "shorturl.at", "tiny.cc", "buff.ly", "rebrand.ly"]
+  risky_endings: [".xyz", ".top", ".click", ".work", ".loan", ".buzz", ".icu", ".vip", ".support", ".rest", ".zip", ".tk", ".ml", ".ga", ".cf", ".gq"]
+  lure_words: ["claim", "reward", "prize", "lucky", "bonus", "winner", "verify", "login", "signin", "secure", "update", "kyc", "refund", "gift", "unlock", "otp"]
+  brands:                      # a web address that uses the brand name but is not one of these is a look-alike
+    hbl: ["hbl.com"]
+    ubl: ["ubl.com.pk"]
+    mcb: ["mcb.com.pk"]
+    meezan: ["meezanbank.com"]
+    alfalah: ["bankalfalah.com"]
+    easypaisa: ["easypaisa.com.pk"]
+    jazzcash: ["jazzcash.com.pk"]
+    daraz: ["daraz.pk"]
+    olx: ["olx.com.pk"]
+    sbp: ["sbp.org.pk"]
+    bisp: ["bisp.gov.pk"]
+    fbr: ["fbr.gov.pk"]
+    nadra: ["nadra.gov.pk"]

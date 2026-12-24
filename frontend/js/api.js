@@ -6,8 +6,12 @@ import { checkSellerMock } from "./mock/seller.js";
 
 export const USE_MOCK = true;
 
+const readToken = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
+
 async function send(path, options = {}) {
-  const token = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
+  const changesData = !["GET", "HEAD"].includes((options.method ?? "GET").toUpperCase());
+  if (changesData && !readToken()) await fetch("/api/auth/csrf"); // the server answers with the XSRF-TOKEN cookie
+  const token = readToken();
   const headers = { ...options.headers, ...(token ? { "X-XSRF-TOKEN": decodeURIComponent(token) } : {}) };
   const response = await fetch(`/api${path}`, { ...options, headers });
   const body = await response.json().catch(() => ({}));
@@ -27,9 +31,14 @@ function mockResult(text) {
   return mockSave({ ...results[level], inputType: "TEXT", extractedText: text }, text.length > 40 ? `${text.slice(0, 40)}…` : text);
 }
 
+// The message check uses the real backend rules. History is still the mock one (phase 7), so a logged-in
+// user's result is added to that mock history here. Remove mockSave when the backend saves checks itself.
+const REAL_TEXT_CHECK = true;
+
 export async function analyzeText(text, { signal } = {}) {
-  if (USE_MOCK) { await mockDelay(signal); return mockResult(text); }
-  return send("/analyses/text", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  if (!REAL_TEXT_CHECK) { await mockDelay(signal); return mockResult(text); }
+  const result = await send("/analyses/text", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  return mockSave(result, text.length > 40 ? `${text.slice(0, 40)}…` : text);
 }
 
 // kind: "screenshot" or "qr"
@@ -54,9 +63,12 @@ export async function analyzeImage(kind, file, { signal } = {}) {
 }
 
 // ---- Accounts ----
-// Mock sign-in while USE_MOCK is true: demo@example.com / Demo@1234 works, anything else gives E-08.
-const USER_KEY = "ss_mock_user";
-const DEMO = { name: "Demo User", email: "demo@example.com", password: "Demo@1234" };
+// Accounts use the real backend. Checks and history are still mock (USE_MOCK above).
+// The server session cookie is the real login. "ss_user" only remembers the name for the page header.
+const REAL_AUTH = true;
+const USER_KEY = "ss_user";
+const DEMO = { name: "Demo User", email: "demo@example.com", password: "Demo@1234" }; // used only when REAL_AUTH is false
+const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } };
 
 export function currentUser() {
   try { return JSON.parse(sessionStorage.getItem(USER_KEY)); } catch { return null; }
@@ -64,31 +76,39 @@ export function currentUser() {
 export function continueAsGuest() {
   sessionStorage.removeItem(USER_KEY);
 }
+const remember = (user) => { sessionStorage.setItem(USER_KEY, JSON.stringify(user)); return user; };
 
 export async function login(email, password) {
-  if (USE_MOCK) {
+  if (!REAL_AUTH) {
     if (email.toLowerCase() !== DEMO.email || password !== DEMO.password) {
-      throw Object.assign(new Error("Incorrect e-mail or password."), { status: 401, code: "E-08" });
+      throw Object.assign(new Error(MESSAGES["E-08"]), { status: 401, code: "E-08" });
     }
-    const user = { name: DEMO.name, email: DEMO.email };
-    sessionStorage.setItem(USER_KEY, JSON.stringify(user));
-    return user;
+    return remember({ name: DEMO.name, email: DEMO.email });
   }
-  return send("/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+  return remember(await send("/auth/login", { ...JSON_POST, body: JSON.stringify({ email, password }) }));
 }
 
 export async function register(name, email, password) {
-  if (USE_MOCK) {
-    const user = { name, email };
-    sessionStorage.setItem(USER_KEY, JSON.stringify(user));
-    return user;
-  }
-  return send("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, password }) });
+  if (!REAL_AUTH) return remember({ name, email });
+  return remember(await send("/auth/register", { ...JSON_POST, body: JSON.stringify({ name, email, password }) }));
 }
 
 export async function logout() {
-  if (USE_MOCK) return sessionStorage.removeItem(USER_KEY);
-  return send("/auth/logout", { method: "POST" });
+  try {
+    if (REAL_AUTH) await send("/auth/logout", { method: "POST" });
+  } finally {
+    sessionStorage.removeItem(USER_KEY); // always forget the user here, even if the server could not be reached
+  }
+}
+
+// Called by the header on every page: if the server session has ended, forget the user and reload as a guest.
+export async function syncUser() {
+  if (!REAL_AUTH || !currentUser()) return;
+  try {
+    remember(await send("/auth/me"));
+  } catch (error) {
+    if (error.status === 401) { sessionStorage.removeItem(USER_KEY); location.reload(); }
+  }
 }
 
 // ---- History ----
