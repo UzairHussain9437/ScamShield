@@ -4,11 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/help.css">
 </head>
 <body>
-  <main><h1>Help</h1></main>
+  <main class="help stack">
+    <div>
+      <h1>Help</h1>
+      <p>ScamShield looks for warning signs in messages, screenshots, QR codes, payment receipts and seller links. It gives an indication, not a guarantee.</p>
+    </div>
+
+    <section class="card" aria-labelledby="levels">
+      <h2 id="levels">What the risk levels mean</h2>
+      <dl>
+        <div><dt><span class="badge badge-high"><span class="icon" aria-hidden="true">gpp_bad</span>High risk</span></dt>
+          <dd>Several strong warning signs. Do not reply, do not click, and contact the organization on its official number.</dd></div>
+        <div><dt><span class="badge badge-medium"><span class="icon" aria-hidden="true">warning</span>Medium risk</span></dt>
+          <dd>Some warning signs. Check it another way before you act.</dd></div>
+        <div><dt><span class="badge badge-low"><span class="icon" aria-hidden="true">info</span>No strong warning signs found</span></dt>
+          <dd>We did not find strong warning signs. This is not a promise that the message is safe, so stay careful.</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="reasons">
+      <h2 id="reasons">What the warning signs mean</h2>
+      <dl>
+        <div><dt>OTP requested</dt><dd>The message asks you to share or enter a one-time code. Banks and shops never ask for this by message.</dd></div>
+        <div><dt>Urgent language</dt><dd>It rushes you or threatens to block your account. Scammers use pressure to stop you thinking.</dd></div>
+        <div><dt>Prize or reward claim</dt><dd>The message says you have won something. Real prizes do not ask you to pay or share details first.</dd></div>
+        <div><dt>Suspicious link</dt><dd>The link is shortened, uses a number instead of a name, has no secure connection, or looks like a well-known name.</dd></div>
+        <div><dt>Possible bank impersonation</dt><dd>The message pretends to come from a bank but has other warning signs.</dd></div>
+        <div><dt>Look-alike address</dt><dd>The web address copies a real brand but is not the brand's official site.</dd></div>
+        <div><dt>Possible edited region</dt><dd>Part of a receipt image looks as if it was changed after the screenshot was taken.</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="tips">
+      <h2 id="tips">Stay safe</h2>
+      <ul>
+        <li>Never share your OTP, PIN or password with anyone. ScamShield will never ask for them either.</li>
+        <li>If a message worries you, call your bank on the number printed on your card or on its official website.</li>
+        <li>Do not pay in advance to a seller you cannot meet or verify.</li>
+        <li>A screenshot is never proof of payment. Check your balance in your own app.</li>
+        <li>To report cybercrime, call the NCCIA helpline 1799.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="privacy">
+      <h2 id="privacy">Your data</h2>
+      <ul>
+        <li>Message text and results are saved only if you are logged in. Guests are not saved.</li>
+        <li>Uploaded images are deleted after they are analyzed.</li>
+        <li>ScamShield never opens links. They are shown as text.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>English only for now.</li>
+        <li>Messages up to 2,000 characters. Images JPG or PNG up to 5 MB.</li>
+        <li>Receipt and seller checks are demonstrations in this version.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="/js/pages/help.js"></script>
 </body>
 </html>
