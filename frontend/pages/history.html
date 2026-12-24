@@ -4,11 +4,86 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>History · ScamShield</title>
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages/home.css">
+  <link rel="stylesheet" href="/css/pages/history.css">
 </head>
 <body>
-  <main><h1>History</h1></main>
+  <main class="history stack">
+    <div>
+      <h1>History</h1>
+      <p>Look back at your checks, or report a scam.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="History">
+      <button class="tab" id="tab-history" role="tab" type="button" aria-selected="true" aria-controls="panel-history">My checks</button>
+      <button class="tab" id="tab-report" role="tab" type="button" aria-selected="false" aria-controls="panel-report">Report a scam</button>
+    </div>
+
+    <div id="guest" class="empty" hidden>
+      <h2>Log in to continue</h2>
+      <p>History and reports are available to logged-in users only.</p>
+      <a class="btn" href="/pages/login.html">Log in</a>
+    </div>
+
+    <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" class="stack">
+      <form class="filters" id="filters" role="search" novalidate>
+        <div class="field"><label for="q">Search</label><input class="input" id="q" type="search" placeholder="Search your checks" autocomplete="off"></div>
+        <div class="field"><label for="type">Type</label>
+          <select class="input" id="type">
+            <option value="">All types</option><option value="TEXT">Message</option><option value="SCREENSHOT">Screenshot</option>
+            <option value="QR">QR code</option><option value="RECEIPT">Receipt</option><option value="SELLER">Seller link</option>
+          </select></div>
+        <div class="field"><label for="risk">Risk level</label>
+          <select class="input" id="risk">
+            <option value="">All levels</option><option value="HIGH">High risk</option>
+            <option value="MEDIUM">Medium risk</option><option value="LOW">No strong warning signs</option>
+          </select></div>
+      </form>
+      <p class="counter-line" id="count" role="status"></p>
+      <div id="list"></div>
+      <button class="btn btn-soft more" id="more" type="button" hidden>Show more</button>
+    </section>
+
+    <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" class="stack" hidden>
+      <div id="demo"></div>
+      <form class="card stack" id="report-form" novalidate>
+        <div class="field">
+          <label for="scam-type">Type of scam</label>
+          <select class="input" id="scam-type">
+            <option>Fake bank message</option><option>Prize or lottery message</option><option>Fake payment receipt</option>
+            <option>Online seller fraud</option><option>Harmful QR code</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="description">What happened?</label>
+          <textarea class="input" id="description" maxlength="1000" placeholder="Describe the message, link or seller. Do not include passwords, PINs or OTPs."></textarea>
+        </div>
+        <div id="report-upload"></div>
+        <div class="alert" id="report-error" role="alert" hidden></div>
+        <button class="btn btn-accent" type="submit">Send report</button>
+        <p class="disclaimer">Reports help the ScamShield team improve its checks. They are not sent to the police or any agency. To report cybercrime to the authorities, call the NCCIA helpline 1799.</p>
+      </form>
+      <div class="card" id="report-done" role="status" hidden>
+        <h2>Thank you</h2>
+        <p>Your report was saved.</p>
+        <button class="btn" id="report-again" type="button">Send another report</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="confirm" aria-labelledby="confirm-title">
+    <div class="card">
+      <h2 id="confirm-title">Delete this check?</h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button class="btn btn-danger" id="confirm-yes" type="button">Delete</button>
+        <button class="btn btn-soft" id="confirm-no" type="button">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="/js/pages/history.js"></script>
 </body>
 </html>
