@@ -45,3 +45,12 @@
 .help h2 {
   margin-bottom: var(--space-3);
 }
+.help .card {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.help p {
+    max-width: 760px;
+    margin: 0 auto;
+}

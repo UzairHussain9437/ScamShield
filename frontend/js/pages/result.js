@@ -99,7 +99,7 @@ function emptyState(title, text) {
 
 function render(result) {
   const banner = BANNER[result.riskLevel];
-  const text = result.extractedText ?? "";
+  const text = result.extractedText ?? result.qrContent ?? "";
   const hasLink = /https?:\/\/|bit\.ly/i.test(text) || result.indicators.some((i) => i.code === "SUSPICIOUS_LINK");
   const level = result.riskLevel.toLowerCase();
 
