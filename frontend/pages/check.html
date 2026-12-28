@@ -4,45 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Check a message · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/check.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/check.css?v=2">
 </head>
 <body>
   <main class="check stack">
-    <div>
+    <div class="page-intro">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Scam &amp; Phishing Analyzer</span>
       <h1>Check a message</h1>
       <p>Find warning signs in a suspicious SMS, WhatsApp, e-mail or social media message. English only for now.</p>
     </div>
 
-    <div class="card">
-      <div class="tabs" role="tablist" aria-label="What to check">
-        <button class="tab" id="tab-text" role="tab" type="button" aria-selected="true" aria-controls="panel">Paste text</button>
-        <button class="tab" id="tab-screenshot" role="tab" type="button" aria-selected="false" aria-controls="panel">Upload screenshot</button>
+    <div class="check-layout">
+      <div class="card check-card">
+        <div class="tabs" role="tablist" aria-label="What to check">
+          <button class="tab" id="tab-text" role="tab" type="button" aria-selected="true" aria-controls="panel">Paste text</button>
+          <button class="tab" id="tab-screenshot" role="tab" type="button" aria-selected="false" aria-controls="panel">Upload screenshot</button>
+        </div>
+
+        <form id="check-form" novalidate>
+          <div id="panel" role="tabpanel">
+            <div id="text-panel" class="field">
+              <label for="message">Paste the suspicious message here</label>
+              <div class="input-frame">
+                <textarea class="input" id="message" maxlength="2000" placeholder="For example: Your account will be blocked. Share your OTP now."></textarea>
+              </div>
+              <div class="row">
+                <button class="btn btn-soft" id="paste" type="button"><span class="icon" aria-hidden="true">content_paste</span>Paste from clipboard</button>
+                <button class="btn btn-soft" id="example" type="button"><span class="icon" aria-hidden="true">auto_awesome</span>Try an example</button>
+                <span class="counter" id="counter">0 / 2,000</span>
+              </div>
+            </div>
+            <div id="screenshot-panel" hidden></div>
+          </div>
+          <div id="error" class="alert" role="alert" hidden></div>
+          <div class="actions">
+            <button class="btn btn-accent" id="analyze" type="submit"><span class="icon" aria-hidden="true">shield</span>Analyze Message</button>
+          </div>
+        </form>
+        <p class="disclaimer" style="margin:0">Messages are saved to your history only if you are logged in. Images are deleted after analysis. This is an indication, not a guarantee.</p>
       </div>
 
-      <form id="check-form" novalidate>
-        <div id="panel" role="tabpanel">
-          <div id="text-panel" class="field">
-            <label for="message">Paste the suspicious message here</label>
-            <textarea class="input" id="message" maxlength="2000" placeholder="For example: Your account will be blocked. Share your OTP now."></textarea>
-            <div class="row">
-              <button class="btn btn-soft" id="paste" type="button"><span class="icon" aria-hidden="true">content_paste</span>Paste from clipboard</button>
-              <button class="btn btn-soft" id="example" type="button">Try an example</button>
-              <span class="counter" id="counter">0 / 2,000</span>
-            </div>
-          </div>
-          <div id="screenshot-panel" hidden></div>
+      <aside class="card guide-card" aria-labelledby="guide-title">
+        <h2 id="guide-title"><span class="icon" aria-hidden="true">policy</span>What ScamShield checks</h2>
+        <ul class="signal-list">
+          <li>
+            <span class="icon" aria-hidden="true">pin</span>
+            <div><strong>OTP &amp; PIN requests</strong><span>Flags messages asking you to share, send, or enter a one-time code.</span></div>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">link_off</span>
+            <div><strong>Suspicious links</strong><span>Checks shortened URLs, plain HTTP, IP hosts, and look-alike domains without opening them.</span></div>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">account_balance</span>
+            <div><strong>Bank impersonation</strong><span>Detects messages pretending to come from banks alongside risky cues.</span></div>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">schedule</span>
+            <div><strong>Urgent threats</strong><span>Identifies pressure tactics such as account suspension warnings.</span></div>
+          </li>
+        </ul>
+        <div class="privacy-note">
+          <span class="icon" aria-hidden="true">lock</span>
+          <span>ScamShield never opens links found inside messages and deletes uploaded screenshots after analysis.</span>
         </div>
-        <div id="error" class="alert" role="alert" hidden></div>
-        <div class="actions">
-          <button class="btn btn-accent" id="analyze" type="submit">Analyze</button>
-        </div>
-      </form>
-      <p class="disclaimer">Messages are saved to your history only if you are logged in. Images are deleted after analysis. This is an indication, not a guarantee.</p>
+      </aside>
     </div>
   </main>
-  <script type="module" src="/js/pages/check.js"></script>
+  <script type="module" src="/js/pages/check.js?v=2"></script>
 </body>
 </html>

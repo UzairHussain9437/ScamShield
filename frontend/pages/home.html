@@ -4,25 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/home.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/home.css?v=2">
 </head>
 <body>
   <main class="home">
-    <section class="hello">
-      <h1 id="greeting">Assalam-o-Alaikum</h1>
-      <p>What would you like to check today?</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="hero-meta">
+          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>AI Threat Intelligence</span>
+          <span class="greeting-pill"><span class="icon" aria-hidden="true">waving_hand</span><span id="greeting">Assalam-o-Alaikum</span></span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">Stay One Step Ahead of Scams</h1>
+        <p class="hero-subtitle">Detect suspicious messages, identify phishing attempts, and protect yourself with AI-powered scam intelligence.</p>
+
+        <form class="quick-scan" id="quick-form" novalidate>
+          <label for="quick-message" style="font-weight:600;color:#f1f5f9;font-size:13.5px">Paste a suspicious message to analyze</label>
+          <textarea class="input" id="quick-message" maxlength="2000" placeholder="Example: Dear customer, your account will be blocked. Share your OTP now to keep it active… (English only)"></textarea>
+          <div id="quick-error" class="alert" role="alert" hidden></div>
+          <div class="quick-scan-bar">
+            <div class="quick-links">
+              <button class="quick-pill" id="quick-example" type="button"><span class="icon" aria-hidden="true">auto_awesome</span>Try example</button>
+              <a class="quick-pill" href="/pages/check.html?mode=screenshot"><span class="icon" aria-hidden="true">image_search</span>Screenshot</a>
+              <a class="quick-pill" href="/pages/qr.html"><span class="icon" aria-hidden="true">qr_code_scanner</span>QR code</a>
+              <a class="quick-pill" href="/pages/seller.html"><span class="icon" aria-hidden="true">link</span>Check URL</a>
+            </div>
+            <button class="btn btn-accent" id="quick-analyze" type="submit">
+              <span class="icon" aria-hidden="true">shield</span>Analyze Message
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <img src="/assets/img/cyber-shield-hero.svg?v=2" alt="" width="360" height="360">
+      </div>
     </section>
 
     <div id="guest-notice" class="notice" hidden>
-      <p>You are using ScamShield as a guest. Your checks are not saved.</p>
-      <a class="btn btn-soft" href="/pages/login.html">Log in</a>
+      <div class="notice-copy">
+        <span class="icon" aria-hidden="true">info</span>
+        <p>You are using ScamShield as a guest. Your checks are not saved.</p>
+      </div>
+      <a class="btn btn-soft" href="/pages/login.html">Log in to save history</a>
     </div>
 
-    <section aria-labelledby="tools-title">
-      <h2 id="tools-title" class="visually-hidden">Choose a check</h2>
+    <section class="tools-section" aria-labelledby="tools-title">
+      <div class="section-head">
+        <div>
+          <h2 id="tools-title">Security analysis tools</h2>
+          <p>Choose a tool to inspect suspicious messages, screenshots, QR codes, receipts, or seller links.</p>
+        </div>
+      </div>
       <div class="tools" id="tools"></div>
     </section>
 
@@ -30,17 +66,21 @@
       <section aria-labelledby="recent-title">
         <div class="section-head">
           <h2 id="recent-title">Recent checks</h2>
-          <a href="/pages/history.html" id="view-all" hidden>View all</a>
+          <a href="/pages/history.html" id="view-all" hidden>View all<span class="icon" aria-hidden="true">arrow_forward</span></a>
         </div>
         <div id="recent"></div>
       </section>
       <aside class="card tip">
-        <h2>Safety tip</h2>
+        <div class="tip-head">
+          <span class="icon" aria-hidden="true">security</span>
+          <h2>Safety tip</h2>
+        </div>
         <p id="tip"></p>
       </aside>
     </div>
+
     <p class="disclaimer">ScamShield gives an indication, not a guarantee.</p>
   </main>
-  <script type="module" src="/js/pages/home.js"></script>
+  <script type="module" src="/js/pages/home.js?v=2"></script>
 </body>
 </html>

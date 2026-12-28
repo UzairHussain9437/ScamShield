@@ -1,34 +1,381 @@
-.home { display: grid; gap: var(--space-8); }
-.hello p { color: var(--muted); margin: 0; }
-.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: var(--surface-3); }
-.notice p { margin: 0; }
+.home {
+  display: grid;
+  gap: var(--space-10, 40px);
+}
 
-.tools { display: grid; gap: var(--space-4); }
-.tool-card { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; }
-.tool-card:hover { box-shadow: 0 8px 16px -4px #0f2a5f33; }
-.tool-card h3 { margin: 0; }
-.tool-card p { margin: 0; color: var(--muted); }
-.tool-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--navy-900); color: #fff; }
-.tool-go { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--teal-700); font-weight: 600; }
-.tool-head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-2); }
+/* ===== Seamless Hero Section (no harsh rectangular box) ===== */
+.hero {
+  position: relative;
+  display: grid;
+  gap: var(--space-8, 32px);
+  align-items: center;
+  padding: var(--space-4, 16px) 0 var(--space-8, 32px);
+  border-bottom: 1px solid var(--line, rgba(148, 184, 235, 0.16));
+}
 
-.lower { display: grid; gap: var(--space-6); }
-.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
-.section-head h2 { margin: 0; }
-.section-head a { color: var(--teal-700); font-weight: 600; }
-.checks { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.check-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-decoration: none; }
-.check-row .tool-icon { width: 40px; height: 40px; flex: none; }
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.72fr);
+    gap: var(--space-10, 40px);
+    padding: var(--space-6, 24px) 0 var(--space-10, 40px);
+  }
+}
+
+.hero-main {
+  display: grid;
+  gap: var(--space-4, 16px);
+  align-content: center;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  background: #132648;
+  border: 1px solid rgba(148, 184, 235, 0.22);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.greeting-pill .icon { font-size: 15px; color: #67e8f9; }
+
+.hero-title {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 600px;
+}
+
+/* ===== Quick Message Analysis Console ===== */
+.quick-scan {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 18px;
+  border-radius: var(--radius-lg, 16px);
+  background: #0c1a33;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.quick-scan:focus-within {
+  border-color: #22d3ee;
+  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+.quick-scan textarea.input {
+  min-height: 112px;
+  padding: 14px 16px;
+  border: 1px solid rgba(148, 184, 235, 0.2);
+  border-radius: var(--radius, 12px);
+  background: #061022;
+  color: #f8fafc;
+  resize: vertical;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.quick-scan textarea.input::placeholder {
+  color: #8ea4c2;
+}
+.quick-scan textarea.input:focus-visible {
+  border-color: #22d3ee;
+  box-shadow: none;
+  background: #061022;
+}
+
+.quick-scan-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid rgba(148, 184, 235, 0.28);
+  background: #132648;
+  color: #e2e8f0;
+  font: 500 13px var(--font, system-ui, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.quick-pill:hover {
+  color: #ffffff;
+  border-color: #22d3ee;
+  background: #1a3561;
+}
+.quick-pill .icon {
+  font-size: 16px;
+  color: #67e8f9;
+}
+
+.quick-scan-bar .btn-accent {
+  min-height: 44px;
+  padding: 0 24px;
+  font-size: 14.5px;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .quick-scan-bar .btn-accent { width: 100%; }
+}
+
+/* ===== Balanced Right Shield Artwork ===== */
+.hero-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(37, 99, 235, 0.08) 44%, transparent 72%);
+}
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 959px) {
+  .hero-art { max-width: 280px; }
+}
+
+/* ===== Guest Notice ===== */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius, 12px);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+}
+.notice-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f1f5f9;
+}
+.notice-copy .icon { color: #fbbf24; }
+.notice p { margin: 0; color: #f1f5f9; }
+
+/* ===== Security Analysis Tools Section ===== */
+.tools-section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #f8fafc;
+}
+.section-head p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+.section-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #67e8f9;
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.section-head a:hover { color: #ffffff; }
+
+.tools {
+  display: grid;
+  gap: 16px;
+}
+
+.tool-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius-lg, 16px);
+  background: #0e1d38;
+  border: 1px solid rgba(148, 184, 235, 0.18);
+  box-shadow: var(--shadow);
+  color: #f1f5f9;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: #13284d;
+}
+
+.tool-card h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #f8fafc;
+}
+.tool-card p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #15305a;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #67e8f9;
+}
+
+.tool-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tool-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #67e8f9;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding-top: 4px;
+}
+.tool-go .icon { font-size: 17px; }
+
+/* ===== Lower Split Grid ===== */
+.lower {
+  display: grid;
+  gap: 24px;
+}
+
+.checks {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius, 12px);
+  background: #0e1d38;
+  border: 1px solid rgba(148, 184, 235, 0.16);
+  box-shadow: var(--shadow);
+  color: #f1f5f9;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.check-row:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: #13284d;
+}
+.check-row .tool-icon { width: 42px; height: 42px; flex: none; }
 .check-text { flex: 1; min-width: 0; }
-.check-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.check-text span { color: var(--muted); font-size: 12px; }
-.empty { text-align: center; padding: var(--space-8) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
-.empty p { color: var(--muted); }
-.tip { background: var(--teal-700); color: #fff; align-self: start; }
-.tip h2 { color: #fff; }
-.tip p { margin: 0; }
+.check-text strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f8fafc;
+  font-size: 14px;
+}
+.check-text span { color: #94a3b8; font-size: 12.5px; }
 
-@media (min-width: 768px) { .tools { grid-template-columns: repeat(2, 1fr); } }
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: var(--radius-lg, 16px);
+  border: 1px dashed rgba(56, 189, 248, 0.34);
+  background: #0c1a33;
+}
+.empty .icon { font-size: 32px; color: #22d3ee; }
+.empty h3 { margin: 0; color: #f8fafc; }
+.empty p { color: #cbd5e1; margin: 0 0 6px; }
+
+/* Safety tip card */
+.tip {
+  align-self: start;
+  display: grid;
+  gap: 12px;
+  background: linear-gradient(155deg, #103253 0%, #0e1d38 100%);
+  border-color: rgba(34, 211, 238, 0.34);
+}
+.tip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tip-head .icon { font-size: 24px; color: #22d3ee; }
+.tip h2 { color: #f8fafc; margin: 0; font-size: 18px; }
+.tip p { margin: 0; color: #e2e8f0; line-height: 1.6; }
+
+@media (min-width: 768px) {
+  .tools { grid-template-columns: repeat(2, 1fr); }
+}
 @media (min-width: 1024px) {
   .tools { grid-template-columns: repeat(6, 1fr); }
   .tool-card { grid-column: span 2; }

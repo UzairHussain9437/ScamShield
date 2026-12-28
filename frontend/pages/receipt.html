@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Check a payment receipt · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/result.css">
-  <link rel="stylesheet" href="/css/pages/receipt.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/result.css?v=2">
+  <link rel="stylesheet" href="/css/pages/receipt.css?v=2">
 </head>
 <body>
   <main class="tool-page stack">
     <div id="demo"></div>
-    <div>
-      <h1>Check a payment receipt</h1>
-      <p>Upload an Easypaisa or JazzCash receipt screenshot. We look for signs that it was edited. These are indicators only, not proof.</p>
+    <div style="display:grid;gap:8px">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Receipt Verification</span>
+      <h1 style="margin:0">Check a payment receipt</h1>
+      <p style="margin:0;max-width:680px">Upload an Easypaisa or JazzCash receipt screenshot. We look for signs that it was edited. These are indicators only, not proof.</p>
     </div>
     <section class="card" id="input-card" aria-labelledby="up-title">
       <h2 id="up-title">Upload the receipt</h2>
       <div id="upload"></div>
       <div class="alert" id="error" role="alert" hidden></div>
-      <button class="btn btn-accent" id="check" type="button">Check receipt</button>
+      <button class="btn btn-accent" id="check" type="button"><span class="icon" aria-hidden="true">shield</span>Check receipt</button>
     </section>
     <div class="stack" id="output" aria-live="polite"></div>
   </main>
-  <script type="module" src="/js/pages/receipt.js"></script>
+  <script type="module" src="/js/pages/receipt.js?v=2"></script>
 </body>
 </html>

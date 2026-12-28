@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#2563eb" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#060b18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield-stroke" x1="140" y1="88" x2="380" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="shield-fill" x1="260" y1="90" x2="260" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132b54" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#0b1833" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#071022" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="core-glow" x1="210" y1="180" x2="310" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="scan-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.65"/>
+    </linearGradient>
+    <clipPath id="shield-clip">
+      <path d="M260 98L142 148V260C142 338 193 398 260 422C327 398 378 338 378 260V148L260 98Z"/>
+    </clipPath>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient radial glow -->
+  <circle cx="260" cy="256" r="245" fill="url(#halo)"/>
+
+  <!-- Concentric radar rings -->
+  <circle cx="260" cy="256" r="212" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="260" cy="256" r="184" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="6 10"/>
+  <circle cx="260" cy="256" r="154" stroke="#60a5fa" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Network connection lines -->
+  <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2">
+    <path d="M88 158L142 178"/>
+    <path d="M432 152L378 176"/>
+    <path d="M74 328L152 308"/>
+    <path d="M446 334L368 308"/>
+    <path d="M260 44V98"/>
+    <path d="M260 422V468"/>
+    <path d="M128 96L178 134"/>
+    <path d="M392 96L342 134"/>
+  </g>
+
+  <!-- Satellite threat-detection nodes -->
+  <g>
+    <circle cx="88" cy="158" r="16" fill="#0d1c38" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M82 155H94M82 159H90" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round"/>
+
+    <circle cx="432" cy="152" r="16" fill="#0d1c38" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M427 152H437M433 147L437 152L433 157" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="74" cy="328" r="16" fill="#0d1c38" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.5"/>
+    <path d="M74 321V329M74 333.5V334" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="446" cy="334" r="16" fill="#0d1c38" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="440" y="328" width="12" height="12" rx="2" stroke="#6ee7b7" stroke-width="1.5"/>
+    <path d="M443 331H446V334H443Z" fill="#6ee7b7"/>
+
+    <circle cx="260" cy="44" r="6" fill="#22d3ee" filter="url(#soft-glow)"/>
+    <circle cx="260" cy="468" r="5" fill="#3b82f6" fill-opacity="0.8"/>
+    <circle cx="128" cy="96" r="4" fill="#67e8f9" fill-opacity="0.7"/>
+    <circle cx="392" cy="96" r="4" fill="#60a5fa" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Main Shield Silhouette -->
+  <path d="M260 98L142 148V260C142 338 193 398 260 422C327 398 378 338 378 260V148L260 98Z" fill="url(#shield-fill)" stroke="url(#shield-stroke)" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Interior circuit matrix clipped to shield -->
+  <g clip-path="url(#shield-clip)">
+    <g stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1">
+      <path d="M140 160H380M140 200H380M140 240H380M140 280H380M140 320H380M140 360H380"/>
+      <path d="M180 100V420M220 100V420M260 100V420M300 100V420M340 100V420"/>
+    </g>
+    <!-- Diagonal PCB traces -->
+    <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.3">
+      <path d="M180 180L215 215H240"/>
+      <path d="M340 180L305 215H280"/>
+      <path d="M175 315L210 295H238"/>
+      <path d="M345 315L310 295H282"/>
+    </g>
+    <!-- Scan beam -->
+    <rect x="140" y="185" width="240" height="72" fill="url(#scan-beam)">
+      <animateTransform attributeName="transform" type="translate" values="0 -90; 0 220; 0 -90" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="140" y="255" width="240" height="2" fill="#67e8f9" fill-opacity="0.85">
+      <animateTransform attributeName="transform" type="translate" values="0 -90; 0 220; 0 -90" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Inner beveled shield border -->
+  <path d="M260 120L162 162V258C162 324 205 375 260 396C315 375 358 324 358 258V162L260 120Z" fill="none" stroke="#67e8f9" stroke-opacity="0.24" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Central AI Core Circle & Verified Checkmark -->
+  <circle cx="260" cy="248" r="56" fill="#09152c" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.75"/>
+  <circle cx="260" cy="248" r="44" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <path d="M236 250L253 267L287 231" stroke="url(#core-glow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-glow)"/>
+
+  <!-- Subtle bottom status bars inside shield -->
+  <rect x="218" y="328" width="84" height="6" rx="3" fill="#22d3ee" fill-opacity="0.35"/>
+  <rect x="234" y="342" width="52" height="5" rx="2.5" fill="#3b82f6" fill-opacity="0.35"/>
+</svg>

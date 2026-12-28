@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Check a seller link · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/result.css">
-  <link rel="stylesheet" href="/css/pages/receipt.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/result.css?v=2">
+  <link rel="stylesheet" href="/css/pages/receipt.css?v=2">
 </head>
 <body>
   <main class="tool-page stack">
     <div id="demo"></div>
-    <div>
-      <h1>Check a seller link</h1>
-      <p>Paste a Daraz, OLX or Facebook seller or listing link. We look at the link itself for warning signs. We do not open it.</p>
+    <div style="display:grid;gap:8px">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>URL &amp; Seller Inspection</span>
+      <h1 style="margin:0">Check a seller link</h1>
+      <p style="margin:0;max-width:680px">Paste a Daraz, OLX or Facebook seller or listing link. We look at the link itself for warning signs. We do not open it.</p>
     </div>
     <form class="card" id="seller-form" novalidate>
       <div class="field">
@@ -23,17 +24,19 @@
         <input class="input" id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.daraz.pk/...">
       </div>
       <div class="row">
-        <span class="chip">Daraz</span><span class="chip">OLX</span><span class="chip">Facebook</span>
+        <span class="chip"><span class="icon" aria-hidden="true">storefront</span>Daraz</span>
+        <span class="chip"><span class="icon" aria-hidden="true">storefront</span>OLX</span>
+        <span class="chip"><span class="icon" aria-hidden="true">storefront</span>Facebook</span>
       </div>
       <div class="row">
         <button class="btn btn-soft" id="ex-official" type="button">Example: official link</button>
         <button class="btn btn-soft" id="ex-fake" type="button">Example: look-alike link</button>
       </div>
       <div class="alert" id="error" role="alert" hidden></div>
-      <button class="btn btn-accent" type="submit">Check seller link</button>
+      <button class="btn btn-accent" type="submit"><span class="icon" aria-hidden="true">link</span>Check seller link</button>
     </form>
     <div class="stack" id="output" aria-live="polite"></div>
   </main>
-  <script type="module" src="/js/pages/seller.js"></script>
+  <script type="module" src="/js/pages/seller.js?v=2"></script>
 </body>
 </html>

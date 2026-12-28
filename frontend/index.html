@@ -3,31 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScamShield: check before you trust</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/auth.css">
+  <title>ScamShield: Stay One Step Ahead of Scams</title>
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/auth.css?v=2">
 </head>
 <body>
-  <main class="auth">
-    <section class="card">
-      <div class="logo-tile"><span class="icon" aria-hidden="true">verified_user</span></div>
-      <h1>ScamShield</h1>
-      <p class="tagline">Check before you trust.</p>
-      <p>Check suspicious messages, screenshots, QR codes, payment receipts and seller links before you act on them.</p>
-      <div class="chips">
-        <span class="chip"><span class="icon" aria-hidden="true">chat</span>Message checks</span>
-        <span class="chip"><span class="icon" aria-hidden="true">image_search</span>Screenshot reading</span>
-        <span class="chip"><span class="icon" aria-hidden="true">qr_code_scanner</span>QR code checks</span>
-        <span class="chip"><span class="icon" aria-hidden="true">translate</span>English only</span>
+  <main class="welcome-shell">
+    <nav class="welcome-nav" aria-label="Primary">
+      <a class="brand" href="/index.html">
+        <img class="brand-mark" src="/assets/img/scamshield-mark.svg" alt="" width="34" height="34">
+        <span class="brand-word">Scam<span class="brand-accent">Shield</span></span>
+      </a>
+      <div class="row">
+        <a class="btn btn-soft" href="/pages/help.html">How it works</a>
+        <a class="btn" href="/pages/login.html">Log in</a>
       </div>
-      <a class="btn btn-block" href="/pages/login.html#signup">Get started</a>
-      <a class="btn btn-soft btn-block" href="/pages/login.html">Log in</a>
-      <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest</a>
-      <div id="notice"></div>
-    </section>
+    </nav>
+
+    <div class="welcome-grid">
+      <section class="welcome-copy">
+        <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>AI-Powered Scam &amp; Fraud Detection</span>
+        <h1 class="welcome-title">Stay One Step Ahead of Scams</h1>
+        <p class="welcome-subtitle">Detect suspicious messages, identify phishing attempts, inspect QR codes and seller links, and protect yourself with clear threat explanations before you trust or reply.</p>
+
+        <div class="welcome-chips">
+          <span class="chip"><span class="icon" aria-hidden="true">chat</span>Message checks</span>
+          <span class="chip"><span class="icon" aria-hidden="true">image_search</span>Screenshot reading</span>
+          <span class="chip"><span class="icon" aria-hidden="true">qr_code_scanner</span>QR code checks</span>
+          <span class="chip"><span class="icon" aria-hidden="true">link</span>URL inspection</span>
+          <span class="chip"><span class="icon" aria-hidden="true">translate</span>English only</span>
+        </div>
+
+        <div class="welcome-actions">
+          <a class="btn btn-accent" href="/pages/login.html#signup"><span class="icon" aria-hidden="true">shield</span>Get started</a>
+          <a class="btn btn-soft" href="/pages/login.html">Log in</a>
+          <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        </div>
+
+        <div id="notice"></div>
+        <div class="welcome-foot">
+          <span>We never ask for your OTP, PIN or card details.</span>
+          <span>•</span>
+          <span>ScamShield gives an indication, not a guarantee.</span>
+        </div>
+      </section>
+
+      <div class="hero-visual" aria-hidden="true">
+        <img src="/assets/img/cyber-shield-hero.svg" alt="" width="480" height="480">
+        <div class="float-tag tl"><span class="icon">mark_chat_read</span>OTP &amp; Phishing Detection</div>
+        <div class="float-tag bl warn"><span class="icon">link_off</span>Suspicious URL Checks</div>
+        <div class="float-tag br safe"><span class="icon">qr_code_scanner</span>Safe QR Inspection</div>
+      </div>
+    </div>
   </main>
-  <script type="module" src="/js/pages/welcome.js"></script>
+  <script type="module" src="/js/pages/welcome.js?v=2"></script>
 </body>
 </html>
