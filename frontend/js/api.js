@@ -63,10 +63,9 @@ export async function analyzeImage(kind, file, { signal } = {}) {
 }
 
 // ---- Accounts ----
-// Mock authentication is enabled until backend auth endpoints and database are connected.
-// Keep REAL_TEXT_CHECK = true above so Check Message still calls the real backend.
-// Flip REAL_AUTH back to true to switch login, register, logout, syncUser, and CSRF back to the backend.
-const REAL_AUTH = false;
+// Connected to the real Spring Boot + MySQL backend endpoints (/api/auth/*).
+// Mock fallback remains below until end-to-end Docker/MySQL testing is confirmed.
+const REAL_AUTH = true;
 const USER_KEY = "ss_user";
 const DEMO = { name: "Demo User", email: "demo@example.com", password: "Demo@1234" }; // used only when REAL_AUTH is false
 const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } };

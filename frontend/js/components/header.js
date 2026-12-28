@@ -1,6 +1,6 @@
 import { el, icon } from "./dom.js";
 import { initAmbientNetwork } from "./ambient.js";
-import { currentUser, logout } from "../api.js";
+import { currentUser, logout, syncUser } from "../api.js";
 
 const link = (href, iconName, label, active, extraClass = "") =>
   el("a", {
@@ -12,6 +12,7 @@ const link = (href, iconName, label, active, extraClass = "") =>
 // Usage: renderHeader("Home") or renderHeader("Home", { back: true })
 export function renderHeader(active, { back = false } = {}) {
   initAmbientNetwork();
+  syncUser();
 
   let account;
   let mobileAccount;
