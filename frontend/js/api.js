@@ -31,13 +31,14 @@ function mockResult(text) {
   return mockSave({ ...results[level], inputType: "TEXT", extractedText: text }, text.length > 40 ? `${text.slice(0, 40)}…` : text);
 }
 
-// The message check uses the real backend rules. History is still the mock one (phase 7), so a logged-in
-// user's result is added to that mock history here. Remove mockSave when the backend saves checks itself.
+// The message check uses the real backend rules and saves to MySQL for logged-in users when REAL_HISTORY is true.
 const REAL_TEXT_CHECK = true;
+const REAL_HISTORY = true;
 
 export async function analyzeText(text, { signal } = {}) {
   if (!REAL_TEXT_CHECK) { await mockDelay(signal); return mockResult(text); }
   const result = await send("/analyses/text", { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  if (REAL_HISTORY) return result;
   return mockSave(result, text.length > 40 ? `${text.slice(0, 40)}…` : text);
 }
 
@@ -63,10 +64,9 @@ export async function analyzeImage(kind, file, { signal } = {}) {
 }
 
 // ---- Accounts ----
-// Mock authentication is enabled until backend auth endpoints and database are connected.
-// Keep REAL_TEXT_CHECK = true above so Check Message still calls the real backend.
-// Flip REAL_AUTH back to true to switch login, register, logout, syncUser, and CSRF back to the backend.
-const REAL_AUTH = false;
+// Connected to the real Spring Boot + MySQL backend endpoints (/api/auth/*).
+// Mock fallback remains below until end-to-end Docker/MySQL testing is confirmed.
+const REAL_AUTH = true;
 const USER_KEY = "ss_user";
 const DEMO = { name: "Demo User", email: "demo@example.com", password: "Demo@1234" }; // used only when REAL_AUTH is false
 const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } };
@@ -167,10 +167,31 @@ function whenLabel(iso) {
   return days === 1 ? "Yesterday" : `${days} days ago`;
 }
 
+function formatHistoryDate(iso) {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" });
+  } catch {
+    return whenLabel(iso);
+  }
+}
+
 // filters: { q, type, risk, page, size }. Returns { items, total }, newest first.
 export async function getHistory({ q = "", type = "", risk = "", page = 0, size = 10 } = {}) {
+  const term = q.trim().toLowerCase();
+  if (REAL_HISTORY) {
+    const records = await send("/analyses/history");
+    const matches = (Array.isArray(records) ? records : [])
+      .filter((item) => (!type || item.inputType === type) && (!risk || item.riskLevel === risk))
+      .filter((item) => !term || [item.title, item.extractedText, item.category, item.verdict].some((v) => v?.toLowerCase().includes(term)));
+    const items = matches.slice(page * size, (page + 1) * size)
+      .map((item) => ({
+        ...item,
+        when: formatHistoryDate(item.createdAt),
+      }));
+    return { items, total: matches.length };
+  }
   if (USE_MOCK) {
-    const term = q.trim().toLowerCase();
     const matches = readStore()
       .filter((item) => (!type || item.inputType === type) && (!risk || item.riskLevel === risk))
       .filter((item) => !term || [item.title, item.result.extractedText, item.result.qrContent].some((v) => v?.toLowerCase().includes(term)))
@@ -188,6 +209,9 @@ export async function getRecentChecks() {
 }
 
 export async function getAnalysis(id) {
+  if (REAL_HISTORY) {
+    return send(`/analyses/history/${encodeURIComponent(id)}`);
+  }
   if (USE_MOCK) {
     const item = readStore().find((entry) => entry.id === Number(id));
     if (!item) throw new Error("We could not find this check. It may have been deleted.");
@@ -197,6 +221,10 @@ export async function getAnalysis(id) {
 }
 
 export async function deleteAnalysis(id) {
+  if (REAL_HISTORY) {
+    await send(`/analyses/history/${encodeURIComponent(id)}`, { method: "DELETE" });
+    return;
+  }
   if (USE_MOCK) { writeStore(readStore().filter((item) => item.id !== Number(id))); return; }
   await send(`/history/${id}`, { method: "DELETE" });
 }
