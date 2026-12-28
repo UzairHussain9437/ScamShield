@@ -1,4 +1,7 @@
 import { login, register, continueAsGuest } from "../api.js";
+import { initAmbientNetwork } from "../components/ambient.js";
+
+initAmbientNetwork();
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("#auth-form");

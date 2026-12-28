@@ -4,86 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>History · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/home.css">
-  <link rel="stylesheet" href="/css/pages/history.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/history.css?v=2">
 </head>
 <body>
   <main class="history stack">
-    <div>
-      <h1>History</h1>
-      <p>Look back at your checks, or report a scam.</p>
+    <div style="display:grid;gap:8px">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Saved Security Records</span>
+      <h1 style="margin:0">Analysis history</h1>
+      <p style="margin:0;max-width:660px">Review your previous scam checks, filter by risk level or input type, or get cybercrime reporting guidance.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="History">
-      <button class="tab" id="tab-history" role="tab" type="button" aria-selected="true" aria-controls="panel-history">My checks</button>
-      <button class="tab" id="tab-report" role="tab" type="button" aria-selected="false" aria-controls="panel-report">Report a scam</button>
+    <div class="tabs" role="tablist" aria-label="History sections" style="max-width:420px">
+      <button class="tab" id="tab-history" role="tab" type="button" aria-selected="true" aria-controls="panel-history">History</button>
+      <button class="tab" id="tab-report" role="tab" type="button" aria-selected="false" aria-controls="panel-report">Report Scam</button>
     </div>
 
-    <div id="guest" class="empty" hidden>
-      <h2>Log in to continue</h2>
-      <p>History and reports are available to logged-in users only.</p>
-      <a class="btn" href="/pages/login.html">Log in</a>
-    </div>
-
-    <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" class="stack">
-      <form class="filters" id="filters" role="search" novalidate>
-        <div class="field"><label for="q">Search</label><input class="input" id="q" type="search" placeholder="Search your checks" autocomplete="off"></div>
-        <div class="field"><label for="type">Type</label>
-          <select class="input" id="type">
-            <option value="">All types</option><option value="TEXT">Message</option><option value="SCREENSHOT">Screenshot</option>
-            <option value="QR">QR code</option><option value="RECEIPT">Receipt</option><option value="SELLER">Seller link</option>
-          </select></div>
-        <div class="field"><label for="risk">Risk level</label>
-          <select class="input" id="risk">
-            <option value="">All levels</option><option value="HIGH">High risk</option>
-            <option value="MEDIUM">Medium risk</option><option value="LOW">No strong warning signs</option>
-          </select></div>
-      </form>
-      <p class="counter-line" id="count" role="status"></p>
-      <div id="list"></div>
-      <button class="btn btn-soft more" id="more" type="button" hidden>Show more</button>
-    </section>
-
-    <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" class="stack" hidden>
-      <div id="demo"></div>
-      <form class="card stack" id="report-form" novalidate>
-        <div class="field">
-          <label for="scam-type">Type of scam</label>
-          <select class="input" id="scam-type">
-            <option>Fake bank message</option><option>Prize or lottery message</option><option>Fake payment receipt</option>
-            <option>Online seller fraud</option><option>Harmful QR code</option><option>Other</option>
-          </select>
+    <section id="panel-history" class="stack" role="tabpanel" aria-labelledby="tab-history">
+      <div class="card stack" id="filters-card" hidden>
+        <div class="history-filters">
+          <div class="field">
+            <label for="q">Search checks</label>
+            <input class="input" id="q" type="search" placeholder="Search title, text, or link…">
+          </div>
+          <div class="field">
+            <label for="filter-type">Type</label>
+            <select class="input" id="filter-type">
+              <option value="">All types</option>
+              <option value="TEXT">Message</option>
+              <option value="SCREENSHOT">Screenshot</option>
+              <option value="QR">QR code</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-risk">Risk level</label>
+            <select class="input" id="filter-risk">
+              <option value="">All risk levels</option>
+              <option value="HIGH">High risk</option>
+              <option value="MEDIUM">Medium risk</option>
+              <option value="LOW">No strong warning signs</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label for="description">What happened?</label>
-          <textarea class="input" id="description" maxlength="1000" placeholder="Describe the message, link or seller. Do not include passwords, PINs or OTPs."></textarea>
-        </div>
-        <div id="report-upload"></div>
-        <div class="alert" id="report-error" role="alert" hidden></div>
-        <button class="btn btn-accent" type="submit">Send report</button>
-        <p class="disclaimer">Reports help the ScamShield team improve its checks. They are not sent to the police or any agency. To report cybercrime to the authorities, call the NCCIA helpline 1799.</p>
-      </form>
-      <div class="card" id="report-done" role="status" hidden>
-        <h2>Thank you</h2>
-        <p>Your report was saved.</p>
-        <button class="btn" id="report-again" type="button">Send another report</button>
+        <p class="history-count" id="count" aria-live="polite"></p>
       </div>
-    </section>
-  </main>
 
-  <dialog class="modal" id="confirm" aria-labelledby="confirm-title">
-    <div class="card">
-      <h2 id="confirm-title">Delete this check?</h2>
-      <p id="confirm-text"></p>
+      <div id="list-area" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-report" class="card report-callout" role="tabpanel" aria-labelledby="tab-report" hidden>
+      <p class="ribbon"><span class="icon" aria-hidden="true">science</span>In-app scam report submission: coming in FYP-II</p>
+      <h2 style="margin:0">Need to report a scam right now?</h2>
+      <p style="margin:0">Automated scam report submission is planned for FYP-II. If you believe you were targeted by online fraud or already shared sensitive details, use the official channels below:</p>
+      <div class="report-helpline">
+        <span class="icon" aria-hidden="true">support_agent</span>
+        <div>
+          <strong>NCCIA Cybercrime Helpline: 1799</strong>
+          <span>Save screenshots, sender phone numbers, transaction IDs, and links before reporting. If you shared your OTP, PIN, or card details, call your bank on its official number immediately.</span>
+        </div>
+      </div>
       <div class="row">
-        <button class="btn btn-danger" id="confirm-yes" type="button">Delete</button>
-        <button class="btn btn-soft" id="confirm-no" type="button">Cancel</button>
+        <a class="btn btn-accent" href="/pages/check.html"><span class="icon" aria-hidden="true">shield</span>Analyze a suspicious message</a>
+        <a class="btn btn-soft" href="/pages/help.html"><span class="icon" aria-hidden="true">help</span>Safety guidance</a>
       </div>
-    </div>
-  </dialog>
-  <script type="module" src="/js/pages/history.js"></script>
+    </section>
+
+    <p class="disclaimer">ScamShield gives an indication, not a guarantee.</p>
+  </main>
+  <script type="module" src="/js/pages/history.js?v=2"></script>
 </body>
 </html>

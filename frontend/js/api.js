@@ -10,7 +10,7 @@ const readToken = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1]
 
 async function send(path, options = {}) {
   const changesData = !["GET", "HEAD"].includes((options.method ?? "GET").toUpperCase());
-  if (changesData && !readToken()) await fetch("/api/auth/csrf"); // the server answers with the XSRF-TOKEN cookie
+  if (REAL_AUTH && changesData && !readToken()) await fetch("/api/auth/csrf"); // the server answers with the XSRF-TOKEN cookie
   const token = readToken();
   const headers = { ...options.headers, ...(token ? { "X-XSRF-TOKEN": decodeURIComponent(token) } : {}) };
   const response = await fetch(`/api${path}`, { ...options, headers });
@@ -63,9 +63,10 @@ export async function analyzeImage(kind, file, { signal } = {}) {
 }
 
 // ---- Accounts ----
-// Accounts use the real backend. Checks and history are still mock (USE_MOCK above).
-// The server session cookie is the real login. "ss_user" only remembers the name for the page header.
-const REAL_AUTH = true;
+// Mock authentication is enabled until backend auth endpoints and database are connected.
+// Keep REAL_TEXT_CHECK = true above so Check Message still calls the real backend.
+// Flip REAL_AUTH back to true to switch login, register, logout, syncUser, and CSRF back to the backend.
+const REAL_AUTH = false;
 const USER_KEY = "ss_user";
 const DEMO = { name: "Demo User", email: "demo@example.com", password: "Demo@1234" }; // used only when REAL_AUTH is false
 const JSON_POST = { method: "POST", headers: { "Content-Type": "application/json" } };

@@ -4,48 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in · ScamShield</title>
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/pages/auth.css">
+  <link rel="stylesheet" href="/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/css/base.css?v=2">
+  <link rel="stylesheet" href="/css/components.css?v=2">
+  <link rel="stylesheet" href="/css/pages/auth.css?v=2">
 </head>
 <body>
-  <main class="auth">
-    <section class="card">
-      <div class="logo-tile"><span class="icon" aria-hidden="true">verified_user</span></div>
-      <h1>Welcome to ScamShield</h1>
-      <p>Log in to save your checks and report scams.</p>
+  <main class="auth-shell">
+    <a class="back-home" href="/index.html"><span class="icon" aria-hidden="true">arrow_back</span>Back to ScamShield</a>
 
-      <div class="tabs" role="tablist" aria-label="Account">
-        <button class="tab" id="tab-login" role="tab" type="button" aria-selected="true" aria-controls="auth-form">Log in</button>
-        <button class="tab" id="tab-signup" role="tab" type="button" aria-selected="false" aria-controls="auth-form">Create account</button>
-      </div>
+    <div class="auth-grid">
+      <aside class="auth-showcase" aria-hidden="true">
+        <span class="eyebrow"><span class="pulse-dot"></span>Digital Protection</span>
+        <h2>Check before you trust.</h2>
+        <p style="margin:0">Create an account to save your check history, review past warning signs, and keep suspicious messages organized in one place.</p>
+        <div class="hero-visual">
+          <img src="/assets/img/cyber-shield-hero.svg" alt="" width="310" height="310">
+        </div>
+        <ul class="auth-points">
+          <li><span class="icon">verified_user</span><span>Clear explanations for OTP requests, urgent threats, and suspicious links.</span></li>
+          <li><span class="icon">visibility_off</span><span>Uploaded images are deleted after analysis. Links are never opened.</span></li>
+          <li><span class="icon">history</span><span>Saved history is available only while signed in to your account.</span></li>
+        </ul>
+      </aside>
 
-      <form id="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
-        <div class="field" id="name-field" hidden>
-          <label for="name">Name</label>
-          <input class="input" id="name" name="name" autocomplete="name" maxlength="100">
+      <section class="card auth-card">
+        <div class="logo-tile"><img src="/assets/img/scamshield-mark.svg" alt="" width="40" height="40"></div>
+        <h1>Welcome to ScamShield</h1>
+        <p>Log in to save your checks and report scams.</p>
+
+        <div class="tabs" role="tablist" aria-label="Account">
+          <button class="tab" id="tab-login" role="tab" type="button" aria-selected="true" aria-controls="auth-form">Log in</button>
+          <button class="tab" id="tab-signup" role="tab" type="button" aria-selected="false" aria-controls="auth-form">Create account</button>
         </div>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="input-wrap">
-            <input class="input" id="password" name="password" type="password" autocomplete="current-password">
-            <button class="input-toggle" id="toggle" type="button" aria-label="Show password" aria-pressed="false"><span class="icon" aria-hidden="true">visibility</span></button>
+
+        <form id="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div class="field" id="name-field" hidden>
+            <label for="name">Name</label>
+            <input class="input" id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name">
           </div>
-          <span class="field-hint" id="password-hint" hidden>Use at least 8 characters.</span>
-        </div>
-        <div id="error" class="alert" role="alert" hidden></div>
-        <button class="btn btn-block" id="submit" type="submit">Log in</button>
-      </form>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+              <button class="input-toggle" id="toggle" type="button" aria-label="Show password" aria-pressed="false"><span class="icon" aria-hidden="true">visibility</span></button>
+            </div>
+            <span class="field-hint" id="password-hint" hidden>Use at least 8 characters.</span>
+          </div>
+          <div id="error" class="alert" role="alert" hidden></div>
+          <button class="btn btn-accent btn-block" id="submit" type="submit">Log in</button>
+        </form>
 
-      <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest</a>
-      <p class="disclaimer">We never ask for your OTP, PIN or card details.</p>
-    </section>
+        <a class="link-btn" id="guest" href="/pages/home.html">Continue as guest</a>
+        <p class="disclaimer" style="margin:0">We never ask for your OTP, PIN or card details.</p>
+      </section>
+    </div>
   </main>
-  <script type="module" src="/js/pages/login.js"></script>
+  <script type="module" src="/js/pages/login.js?v=2"></script>
 </body>
 </html>

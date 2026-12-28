@@ -13,7 +13,7 @@ export function riskBadge(level) {
 export const disclaimer = () =>
   el("p", { class: "disclaimer" }, "This is an indication, not a guarantee.");
 export const demoRibbon = () =>
-  el("p", { class: "ribbon" }, "Demo data: coming in FYP-II");
+  el("p", { class: "ribbon" }, icon("science"), "Demo data: coming in FYP-II");
 
 export function toast(message) {
   document.querySelector(".toast")?.remove();
