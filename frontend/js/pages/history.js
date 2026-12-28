@@ -98,12 +98,20 @@ async function loadHistory() {
       }
     });
 
+    const verdictLabel = item.verdict ? item.verdict.replaceAll("_", " ") : "";
+    const categoryLabel = item.category ?? "No scam type identified";
+    const metaTags = el("div", { class: "history-tags" },
+      el("span", { class: "history-tag" }, `Score: ${item.score}/100`),
+      el("span", { class: "history-tag" }, categoryLabel),
+      ...(verdictLabel ? [el("span", { class: "history-tag" }, verdictLabel)] : []));
+
     return el("li", { class: "history-row" },
       el("a", { class: "history-link", href: `/pages/result.html?id=${item.id}` },
         el("span", { class: "history-icon" }, icon(TYPE_ICON[item.inputType] ?? "chat")),
         el("span", { class: "history-meta" },
           el("strong", {}, item.title),
-          el("span", {}, `${TYPE_LABEL[item.inputType] ?? item.inputType} · ${item.when}`))),
+          el("span", {}, `${TYPE_LABEL[item.inputType] ?? item.inputType} · ${item.when}`),
+          metaTags)),
       el("div", { class: "history-actions" }, riskBadge(item.riskLevel), remove));
   }));
 

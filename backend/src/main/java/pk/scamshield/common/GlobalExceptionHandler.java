@@ -1,5 +1,6 @@
 package pk.scamshield.common;
 
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -25,6 +26,12 @@ public class GlobalExceptionHandler {
         return new ApiError("E-08", ex.getMessage());
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiError handleNotFound(ResourceNotFoundException ex) {
+        return new ApiError("E-NOT-FOUND", ex.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiError handleValidation(MethodArgumentNotValidException ex) {
@@ -44,7 +51,17 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiError handleIntegrity(DataIntegrityViolationException ex) {
-        return new ApiError("E-EMAIL-EXISTS", "An account with this e-mail already exists.");
+        String detail = ex.getMostSpecificCause() != null ? ex.getMostSpecificCause().getMessage() : "";
+        if (detail != null && (detail.contains("uq_users_email") || detail.contains("Duplicate entry"))) {
+            return new ApiError("E-EMAIL-EXISTS", "An account with this e-mail already exists.");
+        }
+        return new ApiError("E-07", "Could not save this record. Please try again.");
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ApiError handleDatabaseError(DataAccessException ex) {
+        return new ApiError("E-07", "Could not access analysis history right now. Please try again.");
     }
 
     @ExceptionHandler(Exception.class)
