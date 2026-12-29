@@ -25,3 +25,9 @@ server:
         http-only: true
         same-site: lax
         secure: ${SESSION_COOKIE_SECURE:false}
+
+scamshield:
+  ocr:
+    command: ${OCR_COMMAND:tesseract}
+    psm: ${OCR_PSM:6}
+    timeout-seconds: ${OCR_TIMEOUT_SECONDS:15}

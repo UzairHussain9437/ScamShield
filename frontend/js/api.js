@@ -33,6 +33,7 @@ function mockResult(text) {
 
 // The message check uses the real backend rules and saves to MySQL for logged-in users when REAL_HISTORY is true.
 const REAL_TEXT_CHECK = true;
+const REAL_SCREENSHOT_CHECK = true;
 const REAL_HISTORY = true;
 
 export async function analyzeText(text, { signal } = {}) {
@@ -44,6 +45,13 @@ export async function analyzeText(text, { signal } = {}) {
 
 // kind: "screenshot" or "qr"
 export async function analyzeImage(kind, file, { signal } = {}) {
+  if (kind === "screenshot" && REAL_SCREENSHOT_CHECK) {
+    const data = new FormData();
+    data.append("file", file);
+    const result = await send("/analyses/screenshot", { method: "POST", signal, body: data });
+    if (REAL_HISTORY) return result;
+    return mockSave(result, "Screenshot check");
+  }
   if (USE_MOCK) {
     await mockDelay(signal, file.name === "frame.jpg" ? 400 : 1500);
     if (kind === "qr") {

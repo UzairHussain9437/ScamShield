@@ -28,20 +28,26 @@ public class AnalysisService {
     /** Checks message text using existing rules, saving to MySQL when a user is logged in. */
     @Transactional
     public AnalysisResult analyzeText(String text, Long userId) {
+        return analyzeWithInputType(text, userId, "TEXT");
+    }
+
+    /** Shared analysis + persistence pipeline for TEXT and OCR-extracted SCREENSHOT inputs. */
+    @Transactional
+    public AnalysisResult analyzeWithInputType(String text, Long userId, String inputType) {
         String message = text.strip();
         List<Indicator> indicators = ruleEngine.analyze(message);
         RiskScorer.Scored scored = scorer.score(indicators);
         List<IndicatorDto> indicatorDtos = indicators.stream().map(IndicatorDto::from).toList();
 
         if (userId == null) {
-            return new AnalysisResult(null, false, "TEXT", scored.level(), scored.score(),
+            return new AnalysisResult(null, false, inputType, scored.level(), scored.score(),
                     scored.level().verdict(), scored.category(), null, indicatorDtos,
                     message, null, scored.advice());
         }
 
         AnalysisEntity entity = new AnalysisEntity(
                 userId,
-                "TEXT",
+                inputType,
                 message,
                 scored.level(),
                 scored.score(),
