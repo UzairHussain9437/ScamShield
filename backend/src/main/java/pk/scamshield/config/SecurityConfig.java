@@ -47,7 +47,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/health", "/api/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/analyses/text").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/analyses/text", "/api/analyses/screenshot").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me", "/api/analyses/history", "/api/analyses/history/**").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/api/analyses/history/**").authenticated()
                         .anyRequest().authenticated())

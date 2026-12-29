@@ -27,11 +27,26 @@ function showError(message) {
   box.hidden = !message;
 }
 
+const EMAIL_PATTERN = /^[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+
+function validatePasswordStrength(password) {
+  if (password.length < 8) return "Password must be at least 8 characters long.";
+  if (password.length > 72) return "Password must be 72 characters or fewer.";
+  if (!/[A-Z]/.test(password)) return "Password must include at least one uppercase letter.";
+  if (!/[a-z]/.test(password)) return "Password must include at least one lowercase letter.";
+  if (!/\d/.test(password)) return "Password must include at least one number.";
+  if (!/[^A-Za-z0-9\s]/.test(password)) return "Password must include at least one special character.";
+  return "";
+}
+
 function validate({ name, email, password }) {
   if (mode === "signup" && !name) return "Enter your name.";
   if (!email || !password) return "Enter your e-mail and password.";
-  if (!/^\S+@\S+\.\S+$/.test(email)) return "Enter a valid e-mail address.";
-  if (mode === "signup" && password.length < 8) return "Use a password with at least 8 characters.";
+  if (!EMAIL_PATTERN.test(email)) return "Enter a valid e-mail address (for example, name@example.com).";
+  if (mode === "signup") {
+    const passwordProblem = validatePasswordStrength(password);
+    if (passwordProblem) return passwordProblem;
+  }
   return "";
 }
 

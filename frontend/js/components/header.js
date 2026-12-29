@@ -15,7 +15,6 @@ export function renderHeader(active, { back = false } = {}) {
   syncUser();
 
   let account;
-  let mobileAccount;
   if (currentUser()) {
     const onLogout = async () => {
       await logout();
@@ -23,11 +22,8 @@ export function renderHeader(active, { back = false } = {}) {
     };
     account = el("button", { type: "button", class: "nav-account" }, icon("logout"), "Log out");
     account.addEventListener("click", onLogout);
-    mobileAccount = el("button", { type: "button", class: "btn btn-soft mobile-account" }, icon("logout"), "Log out");
-    mobileAccount.addEventListener("click", onLogout);
   } else {
     account = link("/pages/login.html", "login", "Log in", active, "nav-account");
-    mobileAccount = el("a", { class: "btn btn-soft mobile-account", href: "/pages/login.html" }, icon("login"), "Log in");
   }
 
   const brand = el("a", { class: "brand", href: "/pages/home.html", "aria-label": "ScamShield Home" },
@@ -38,8 +34,7 @@ export function renderHeader(active, { back = false } = {}) {
     link("/pages/home.html", "home", "Home", active),
     link("/pages/history.html", "history", "History", active),
     link("/pages/history.html#report", "flag", "Report Scam", active),
-    link("/pages/help.html", "help", "Help", active),
-    account);
+    link("/pages/help.html", "help", "Help", active));
 
   const bottom = el("nav", { class: "nav nav-bottom", "aria-label": "Main" },
     link("/pages/home.html", "home", "Home", active),
@@ -53,7 +48,8 @@ export function renderHeader(active, { back = false } = {}) {
       el("a", { href: "/pages/help.html" }, "Help"),
       el("a", { href: "/pages/help.html#privacy" }, "Privacy")));
 
-  document.body.prepend(el("header", { class: "header" }, el("div", { class: "header-inner" }, brand, top, mobileAccount)));
+  const headerActions = el("div", { class: "header-actions" }, top, account);
+  document.body.prepend(el("header", { class: "header" }, el("div", { class: "header-inner" }, brand, headerActions)));
   document.body.append(footer, bottom);
 
   if (back) {

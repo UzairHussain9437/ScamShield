@@ -3,6 +3,7 @@ package pk.scamshield.analysis;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,8 +11,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import pk.scamshield.analysis.ocr.ScreenshotAnalysisService;
 import pk.scamshield.auth.InvalidCredentialsException;
 
 @RestController
@@ -19,15 +23,23 @@ import pk.scamshield.auth.InvalidCredentialsException;
 public class AnalysisController {
 
     private final AnalysisService service;
+    private final ScreenshotAnalysisService screenshotService;
 
-    public AnalysisController(AnalysisService service) {
+    public AnalysisController(AnalysisService service, ScreenshotAnalysisService screenshotService) {
         this.service = service;
+        this.screenshotService = screenshotService;
     }
 
     @PostMapping("/text")
     public AnalysisResult text(@Valid @RequestBody TextRequest body, Authentication authentication) {
-        Long userId = (authentication != null && authentication.getPrincipal() instanceof Long id) ? id : null;
-        return service.analyzeText(body.text(), userId); // the message text is never logged
+        return service.analyzeText(body.text(), optionalUserId(authentication)); // the message text is never logged
+    }
+
+    @PostMapping(value = "/screenshot", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public AnalysisResult screenshot(
+            @RequestPart(value = "file", required = false) MultipartFile file,
+            Authentication authentication) {
+        return screenshotService.analyzeScreenshot(file, optionalUserId(authentication));
     }
 
     @GetMapping("/history")
@@ -46,8 +58,13 @@ public class AnalysisController {
         service.deleteHistoryItem(id, requireUserId(authentication));
     }
 
+    private static Long optionalUserId(Authentication authentication) {
+        return (authentication != null && authentication.getPrincipal() instanceof Long id) ? id : null;
+    }
+
     private static Long requireUserId(Authentication authentication) {
-        if (authentication == null || !(authentication.getPrincipal() instanceof Long id)) {
+        Long id = optionalUserId(authentication);
+        if (id == null) {
             throw new InvalidCredentialsException();
         }
         return id;
