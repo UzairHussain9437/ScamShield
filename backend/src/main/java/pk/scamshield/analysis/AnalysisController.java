@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import pk.scamshield.analysis.ocr.ScreenshotAnalysisService;
+import pk.scamshield.analysis.qr.QrAnalysisService;
 import pk.scamshield.auth.InvalidCredentialsException;
 
 @RestController
@@ -24,10 +25,15 @@ public class AnalysisController {
 
     private final AnalysisService service;
     private final ScreenshotAnalysisService screenshotService;
+    private final QrAnalysisService qrService;
 
-    public AnalysisController(AnalysisService service, ScreenshotAnalysisService screenshotService) {
+    public AnalysisController(
+            AnalysisService service,
+            ScreenshotAnalysisService screenshotService,
+            QrAnalysisService qrService) {
         this.service = service;
         this.screenshotService = screenshotService;
+        this.qrService = qrService;
     }
 
     @PostMapping("/text")
@@ -40,6 +46,13 @@ public class AnalysisController {
             @RequestPart(value = "file", required = false) MultipartFile file,
             Authentication authentication) {
         return screenshotService.analyzeScreenshot(file, optionalUserId(authentication));
+    }
+
+    @PostMapping(value = "/qr", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public AnalysisResult qr(
+            @RequestPart(value = "file", required = false) MultipartFile file,
+            Authentication authentication) {
+        return qrService.analyzeQr(file, optionalUserId(authentication));
     }
 
     @GetMapping("/history")
