@@ -74,9 +74,11 @@ public class AnalysisService {
     public AnalysisResult getHistoryItem(Long id, Long userId) {
         AnalysisEntity entity = history.findByIdAndUserId(id, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("We could not find this check. It may have been deleted."));
+        boolean isQr = "QR".equals(entity.getInputType());
         return new AnalysisResult(entity.getId(), true, entity.getInputType(), entity.getRiskLevel(),
                 entity.getScore(), entity.getVerdict(), entity.getCategory(), null,
-                entity.getIndicators(), entity.getExtractedText(), null, entity.getAdvice());
+                entity.getIndicators(), isQr ? null : entity.getExtractedText(),
+                isQr ? entity.getExtractedText() : null, entity.getAdvice());
     }
 
     @Transactional

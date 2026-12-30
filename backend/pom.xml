@@ -11,7 +11,17 @@
   <version>0.1.0</version>
   <properties><java.version>21</java.version></properties>
   <dependencies>
-    <!-- Tess4J and ZXing are added in their phases -->
+    <!-- Tess4J not used; Tesseract 5 CLI runs via ProcessBuilder. ZXing decodes QR codes. -->
+    <dependency>
+      <groupId>com.google.zxing</groupId>
+      <artifactId>core</artifactId>
+      <version>3.5.3</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.zxing</groupId>
+      <artifactId>javase</artifactId>
+      <version>3.5.3</version>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-webmvc</artifactId>

@@ -3,7 +3,7 @@ import { renderHeader } from "../components/header.js";
 import { createUploader } from "../components/uploader.js";
 import { showAnalyzing } from "../components/analyzing.js";
 import { riskBadge, demoRibbon, toast } from "../components/ui.js";
-import { USE_MOCK, analyzeImage } from "../api.js";
+import { USE_MOCK, REAL_QR_CHECK, analyzeImage } from "../api.js";
 import { MESSAGES } from "../messages.js";
 
 renderHeader("Home", { back: true });
@@ -15,7 +15,16 @@ let stream = null;
 let scanning = false;
 let controller = null;
 
-if (USE_MOCK) {
+const CAMERA_ENABLED = false; // Image upload only for now; enable camera scanning in a later phase.
+
+const KNOWN_LEVELS = new Set(["LOW", "MEDIUM", "HIGH"]);
+const VERDICT_LABELS = {
+  NO_STRONG_SIGNS: "No strong warning signs found",
+  SUSPICIOUS: "Suspicious warning signs found",
+  SCAM: "Scam warning: high risk detected",
+};
+
+if (!REAL_QR_CHECK && USE_MOCK) {
   const note = demoRibbon();
   note.textContent = "Demo mode: any image, or the camera after a few seconds, gives a sample result.";
   $("#demo").append(note);
@@ -28,31 +37,138 @@ function showError(code) {
   box.hidden = !code;
 }
 
+function warningBanner(level) {
+  if (level === "HIGH") {
+    return el("p", { class: "alert qr-banner" },
+      "Do not open this link. ScamShield has not opened it and will not.");
+  }
+  if (level === "MEDIUM") {
+    return el("p", { class: "qr-callout qr-callout-medium" },
+      "Be careful: some warning signs were found. Verify this link another way before opening it.");
+  }
+  return el("p", { class: "qr-callout qr-callout-low" },
+    "No strong warning signs found. Still check the address carefully before you open it.");
+}
+
 function showResult(result) {
   showError("");
-  const level = result.riskLevel;
-  const warning = level === "LOW"
-    ? "No strong warning signs found. Still check the address carefully before you open it."
-    : "Do not open this link. ScamShield has not opened it and will not.";
-  const copy = el("button", { class: "btn btn-soft", type: "button" }, icon("content_copy"), "Copy link");
+
+  const rawLevel = String(result?.riskLevel ?? "LOW").toUpperCase();
+  const level = KNOWN_LEVELS.has(rawLevel) ? rawLevel : "LOW";
+  const levelClass = level.toLowerCase();
+
+  const parsedScore = Number(result?.score);
+  const score = Number.isFinite(parsedScore)
+    ? Math.max(0, Math.min(100, Math.round(parsedScore)))
+    : 0;
+
+  const rawVerdict = result?.verdict ? String(result.verdict) : "";
+  const verdictText = VERDICT_LABELS[rawVerdict]
+    ?? (rawVerdict ? rawVerdict.replaceAll("_", " ") : "Analysis complete");
+
+  const categoryText = result?.category
+    ? String(result.category)
+    : "No specific scam category detected";
+
+  const qrContent = result?.qrContent ?? "";
+  const hasContent = qrContent.length > 0;
+
+  const indicators = Array.isArray(result?.indicators) ? result.indicators : [];
+
+  const adviceText = result?.advice
+    ? String(result.advice)
+    : "Stay careful and verify links before opening them.";
+
+  const copy = el("button", { class: "btn btn-soft qr-copy-btn", type: "button" },
+    icon("content_copy"), "Copy content");
+  copy.disabled = !hasContent;
   copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(result.qrContent); toast("Link copied"); }
-    catch { toast("Could not copy. Select the link and copy it yourself."); }
+    try {
+      await navigator.clipboard.writeText(qrContent);
+      toast("Content copied");
+    } catch {
+      toast("Could not copy. Select the content and copy it yourself.");
+    }
   });
-  $("#output").replaceChildren(el("div", { class: "stack" },
-    el("div", {}, riskBadge(level)),
-    el("p", {}, el("strong", {}, "The QR code contains:")),
-    el("code", { class: "link-box" }, result.qrContent), // shown as text, never as a link
-    copy,
-    el("p", { class: level === "LOW" ? "camera-msg" : "alert" }, warning),
-    ...(result.indicators.length ? [el("h3", {}, "Why we think so"),
-      el("ul", { class: "reasons" }, ...result.indicators.map((i) =>
-        el("li", { class: "reason" }, el("strong", {}, i.text), el("p", {}, i.explanation))))] : []),
-    el("p", { class: "field-hint" }, result.saved ? "Saved to your history." : "Log in to save your checks.")));
+
+  const levelChip = el("span", { class: `qr-level-pill qr-level-${levelClass}` },
+    `Risk Level: ${rawLevel}`);
+
+  const headerRow = el("div", { class: "qr-result-head" },
+    riskBadge(level),
+    levelChip);
+
+  const scoreCard = el("div", { class: "qr-stat qr-stat-wide" },
+    el("div", { class: "qr-stat-top" },
+      el("span", { class: "qr-stat-label" }, "Risk Score"),
+      el("span", { class: `qr-score-value qr-text-${levelClass}` }, `${score} / 100`)),
+    el("div", {
+      class: "meter",
+      role: "meter",
+      "aria-label": "QR risk score",
+      "aria-valuemin": "0",
+      "aria-valuemax": "100",
+      "aria-valuenow": String(score),
+    }, el("div", { class: `meter-fill meter-${levelClass}`, style: `width:${score}%` })));
+
+  const verdictCard = el("div", { class: "qr-stat" },
+    el("span", { class: "qr-stat-label" }, "Verdict"),
+    el("strong", { class: "qr-stat-value" }, verdictText),
+    ...(rawVerdict ? [el("code", { class: "qr-code-tag" }, rawVerdict)] : []));
+
+  const categoryCard = el("div", { class: "qr-stat" },
+    el("span", { class: "qr-stat-label" }, "Category"),
+    el("strong", { class: "qr-stat-value" }, categoryText));
+
+  const contentSection = el("div", { class: "qr-block" },
+    el("div", { class: "qr-content-head" },
+      el("strong", { class: "qr-block-title" }, "Decoded QR content"),
+      copy),
+    // Plain text only — never rendered as a clickable link.
+    el("code", { class: "link-box" }, hasContent ? qrContent : "No content decoded"),
+    el("p", { class: "field-hint" }, "Shown as plain text. ScamShield never opens QR links."));
+
+  const indicatorSection = el("div", { class: "qr-block" },
+    el("h3", { class: "qr-block-title" }, "Detection indicators"),
+    indicators.length
+      ? el("ul", { class: "reasons" }, ...indicators.map((item) =>
+          el("li", { class: `reason risk-${levelClass}` },
+            el("strong", {}, item.text ?? "Warning sign"),
+            el("p", {}, item.explanation ?? ""),
+            ...(item.matchedText ? [el("code", {}, String(item.matchedText))] : []))))
+      : el("p", { class: "qr-empty-note" },
+          icon("verified_user"),
+          "No suspicious indicators were detected in this QR code."));
+
+  const adviceSection = el("div", { class: "qr-block qr-advice" },
+    el("div", { class: "qr-advice-head" },
+      icon("security"),
+      el("strong", { class: "qr-block-title" }, "Advice")),
+    el("p", { class: "qr-advice-text" }, adviceText));
+
+  const savedStatus = result?.saved
+    ? el("div", { class: "qr-saved-row" },
+        el("span", { class: "saved" }, icon("check_circle"), "Saved to your history"),
+        el("a", { class: "link-btn", href: "/pages/history.html" }, "View history", icon("arrow_forward")))
+    : el("p", { class: "field-hint" }, "Log in to save your checks.");
+
+  $("#output").replaceChildren(
+    el("div", { class: "qr-result stack" },
+      headerRow,
+      warningBanner(level),
+      el("div", { class: "qr-metrics" }, scoreCard, verdictCard, categoryCard),
+      contentSection,
+      indicatorSection,
+      adviceSection,
+      savedStatus));
 }
 
 // ---- upload ----
-const uploader = createUploader({ onError: showError, onChange: () => showError(""), label: "Upload a QR code image" });
+const uploader = createUploader({
+  onError: showError,
+  onChange: () => showError(""),
+  label: "Upload a QR code image",
+});
 $("#upload").append(uploader.element);
 
 $("#check-image").addEventListener("click", async () => {
@@ -129,13 +245,18 @@ async function scanLoop() {
       if (error.code === "E-06") { await sleep(700); continue; }
       stopCamera();
       cameraState("idle");
-      showError("E-07");
+      showError(MESSAGES[error.code] ? error.code : "E-07");
       return;
     }
   }
 }
 
 async function startCamera() {
+  if (!CAMERA_ENABLED) {
+    $("#camera-msg").textContent = "Live camera scanning is coming in a later update. Upload a QR code image below.";
+    $("#camera-msg").hidden = false;
+    return;
+  }
   showError("");
   if (!navigator.mediaDevices?.getUserMedia) return cameraState("unavailable");
   cameraState("starting");
@@ -154,3 +275,9 @@ $("#start").addEventListener("click", startCamera);
 $("#stop").addEventListener("click", () => { stopCamera(); cameraState("idle"); });
 addEventListener("pagehide", stopCamera);
 cameraState("idle");
+if (!CAMERA_ENABLED) {
+  $("#start").disabled = true;
+  $("#start").title = "Live camera scanning is coming in a later update";
+  $("#camera-msg").textContent = "Upload a QR code image below to inspect it. Live camera scanning will be enabled in a later update.";
+  $("#camera-msg").hidden = false;
+}

@@ -119,6 +119,209 @@
   margin: 0;
 }
 
+/* ===== QR Analysis Result ===== */
+.qr-result {
+  gap: var(--space-4);
+}
+
+.qr-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.qr-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.qr-level-low {
+  background: var(--low-bg);
+  border-color: var(--low-border);
+  color: var(--low-text);
+}
+.qr-level-medium {
+  background: var(--medium-bg);
+  border-color: var(--medium-border);
+  color: var(--medium-text);
+}
+.qr-level-high {
+  background: var(--high-bg);
+  border-color: var(--high-border);
+  color: var(--high-text);
+}
+
+.qr-banner {
+  margin: 0;
+}
+
+.qr-callout {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.qr-callout-low {
+  background: var(--low-bg);
+  border-color: var(--low-border);
+  color: var(--low-text);
+}
+.qr-callout-medium {
+  background: var(--medium-bg);
+  border-color: var(--medium-border);
+  color: var(--medium-text);
+}
+
+.qr-metrics {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 520px) {
+  .qr-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qr-stat-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.qr-stat {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.qr-stat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.qr-stat-label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.qr-stat-value {
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.qr-score-value {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.qr-text-low { color: var(--low-bright); }
+.qr-text-medium { color: var(--medium-bright); }
+.qr-text-high { color: var(--high-bright); }
+
+.qr-code-tag {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 15, 33, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.qr-block {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.qr-block-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.qr-content-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.qr-copy-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.qr-empty-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(15, 29, 56, 0.55);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+.qr-empty-note .icon {
+  color: var(--low-bright);
+  font-size: 18px;
+}
+
+.qr-advice {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background:
+    radial-gradient(ellipse 260px 120px at 100% 0%, rgba(34, 211, 238, 0.12), transparent 70%),
+    var(--surface-2);
+}
+.qr-advice-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.qr-advice-head .icon {
+  color: var(--cyan-300);
+  font-size: 19px;
+}
+.qr-advice-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.qr-saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .qr hr {
   width: 100%;
   border: 0;
